@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowX | Branch Selector</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Scoped CSS Wrapper */
+        .gx-branch-overlay {
+            --gx-gold: #c5a059;
+            --gx-dark-bg: #121212;
+            --gx-card-bg: #1a1a1a;
+            --gx-white: #ffffff;
+            --gx-muted: #a8a8a8;
+            
+            position: fixed;
+            inset: 0;
+            backdrop-filter: blur(12px);
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .gx-branch-box {
+            width: 95%;
+            max-width: 420px;
+            background: var(--gx-card-bg);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            text-align: center;
+            animation: gxFadeUp 0.6s ease-out;
+        }
+
+        @keyframes gxFadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Logo Styling */
+        .gx-branch-logo {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--gx-gold);
+            margin: 0 auto 15px;
+            padding: 5px;
+            background: #fff;
+            object-fit: cover;
+        }
+
+        .gx-branch-box h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gx-gold);
+            font-size: 24px;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .gx-branch-subtitle {
+            color: var(--gx-muted);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        /* City Selection Cards */
+        .gx-city-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .gx-city-card {
+            background: #222;
+            padding: 20px 10px;
+            border-radius: 15px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gx-city-card i {
+            font-size: 28px;
+            color: var(--gx-muted);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .gx-city-card p {
+            color: var(--gx-white);
+            font-weight: 500;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Active City State */
+        .gx-city-card:hover {
+            background: rgba(197, 160, 89, 0.05);
+            border-color: var(--gx-gold);
+        }
+
+        .gx-city-card.is-active {
+            background: rgba(197, 160, 89, 0.1);
+            border-color: var(--gx-gold);
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.2);
+        }
+
+        .gx-city-card.is-active i {
+            color: var(--gx-gold);
+        }
+
+        /* Dropdown Styling */
+        .gx-area-label {
+            display: block;
+            text-align: left;
+            font-size: 12px;
+            color: var(--gx-gold);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .gx-select-field {
+            width: 100%;
+            padding: 14px;
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c5a059' width='18px' height='18px'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+        }
+
+        .gx-select-field:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Button */
+        .gx-continue-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: var(--gx-gold);
+            color: #000;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gx-continue-btn:hover {
+            background: #d4b477;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="gx-branch-overlay" id="branchPopup">
+    <div class="gx-branch-box">
+        <img src="imgs glowz/LuZkud.jpg" alt="Logo" class="gx-branch-logo">
+        
+        <h2>Select Branch</h2>
+        <p class="gx-branch-subtitle">Choose your city to find the nearest GlowX studio.</p>
+
+        <div class="gx-city-grid">
+            <div class="gx-city-card" id="khiBtn" onclick="selectGlowCity('Karachi')">
+                <i class="fa-solid fa-city"></i>
+                <p>Karachi</p>
+            </div>
+
+            <div class="gx-city-card" id="lhrBtn" onclick="selectGlowCity('Lahore')">
+                <i class="fa-solid fa-mosque"></i>
+                <p>Lahore</p>
+            </div>
+        </div>
+
+        <label class="gx-area-label">Choose Neighborhood</label>
+        <select id="gxAreaSelect" class="gx-select-field" disabled>
+            <option value="">Select city first...</option>
+        </select>
+
+        <button class="gx-continue-btn" onclick="finishSelection()">Explore Services</button>
+    </div>
+</div>
+
+<script>
+    let currentCity = "";
+
+    const data = {
+        Karachi: ["PECHS", "DHA Phase 6", "Gulshan", "Bahadurabad", "North Nazimabad", "Clifton"],
+        Lahore: ["Gulberg III", "DHA Phase 5", "Johar Town", "Model Town", "Bahria Town"]
+    };
+
+    function selectGlowCity(city) {
+        currentCity = city;
+        
+        // UI Update
+        document.getElementById('khiBtn').classList.remove('is-active');
+        document.getElementById('lhrBtn').classList.remove('is-active');
+        
+        if(city === 'Karachi') document.getElementById('khiBtn').classList.add('is-active');
+        else document.getElementById('lhrBtn').classList.add('is-active');
+
+        // Load Dropdown
+        const select = document.getElementById('gxAreaSelect');
+        select.disabled = false;
+        select.innerHTML = `<option value="">Select area in ${city}</option>`;
+        
+        data[city].forEach(area => {
+            const opt = document.createElement('option');
+            opt.value = area;
+            opt.innerHTML = area;
+            select.appendChild(opt);
+        });
+    }
+
+    function finishSelection() {
+        const area = document.getElementById('gxAreaSelect').value;
+
+        if(!currentCity || !area) {
+            alert("Please select both city and area.");
+            return;
+        }
+
+        // Save selection for future use (Dashboard/Booking)
+        localStorage.setItem('glowx_selected_city', currentCity);
+        localStorage.setItem('glowx_selected_area', area);
+
+        // Hide Popup & proceed
+        document.getElementById('branchPopup').style.animation = "gxFadeUp 0.4s reverse";
+        setTimeout(() => {
+            document.getElementById('branchPopup').style.display = "none";
+            // window.location.href = "services.html"; // Redirect example
+        }, 400);
+    }
+</script>
+
+</body>
+</html>

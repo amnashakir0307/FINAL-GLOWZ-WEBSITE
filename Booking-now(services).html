@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowX | Luxury Reservation</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Scoped Wrapper to prevent CSS leaking to other pages */
+        .gx-booking-wrapper {
+            --gx-gold: #b8926a;
+            --gx-dark: #0a0a0a;
+            --gx-card: #111111;
+            --gx-border: #222222;
+            --gx-text: #ffffff;
+            --gx-muted: #777;
+            
+            background-color: var(--gx-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--gx-text);
+            margin: 0;
+        }
+
+        .gx-main-container {
+            max-width: 1100px;
+            width: 100%;
+            height: 90vh;
+            background: var(--gx-card);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            border: 1px solid var(--gx-border);
+            overflow: hidden;
+        }
+
+        /* Side Image Section */
+        .gx-side-banner {
+            background: url('https://i.pinimg.com/736x/d9/ce/c9/d9cec9f07c39dd74720a976be436cdb9.jpg') center/cover;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+        }
+        .gx-side-banner::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+        }
+
+        .gx-banner-content { position: relative; z-index: 2; }
+        .gx-banner-content h1 { font-family: 'Cinzel', serif; font-size: 32px; letter-spacing: 3px; }
+
+        /* Form Styling */
+        .gx-form-container {
+            padding: 40px 60px;
+            background: #111;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .gx-form-container::-webkit-scrollbar { display: none; }
+
+        .gx-section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            letter-spacing: 5px;
+            color: var(--gx-gold);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .gx-input-group { position: relative; margin-bottom: 30px; }
+        
+        /* Styled Inputs & Select */
+        .gx-input-field {
+            width: 100%; background: transparent !important; border: none;
+            border-bottom: 1px solid #333; padding: 12px 0;
+            color: #fff !important; font-size: 14px; outline: none; transition: 0.3s;
+        }
+
+        .gx-input-group label {
+            position: absolute; top: 12px; left: 0; font-size: 11px;
+            color: var(--gx-muted); text-transform: uppercase; letter-spacing: 2px;
+            pointer-events: none; transition: 0.3s ease;
+        }
+
+        .gx-input-field:focus ~ label, 
+        .gx-input-field:not(:placeholder-shown) ~ label {
+            top: -15px; font-size: 10px; color: var(--gx-gold);
+        }
+
+        .gx-input-field:focus { border-bottom-color: var(--gx-gold); }
+
+        /* Stylish Dropdown Partition Styling */
+        select.gx-input-field { cursor: pointer; appearance: none; }
+        .gx-input-group::after {
+            content: '▾'; position: absolute; right: 0; top: 10px; 
+            color: var(--gx-gold); pointer-events: none;
+        }
+        
+        optgroup { background: #000; color: var(--gx-gold); font-style: normal; font-weight: 600; }
+        option { background: #1a1a1a; color: #fff; padding: 10px; }
+
+        /* Time Selection */
+        .gx-time-title { font-size: 10px; letter-spacing: 2px; color: var(--gx-gold); margin-bottom: 15px; display: block; }
+        .gx-time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 30px; }
+        
+        .gx-time-chip {
+            padding: 12px; border: 1px solid #222; text-align: center;
+            font-size: 11px; cursor: pointer; transition: 0.3s; color: var(--gx-muted);
+        }
+        .gx-time-chip.is-active {
+            background: var(--gx-gold); color: #000; border-color: var(--gx-gold); font-weight: 600;
+        }
+
+        .gx-submit-btn {
+            width: 100%; padding: 20px; background: transparent;
+            border: 1px solid var(--gx-gold); color: var(--gx-gold);
+            text-transform: uppercase; letter-spacing: 4px; font-weight: 600;
+            cursor: pointer; transition: 0.5s;
+        }
+        .gx-submit-btn:hover { background: var(--gx-gold); color: #000; }
+
+        @media (max-width: 900px) {
+            .gx-main-container { grid-template-columns: 1fr; height: auto; }
+            .gx-side-banner { display: none; }
+            .gx-form-container { padding: 40px 25px; }
+        }
+    </style>
+</head>
+<body style="margin:0;">
+
+    <div class="gx-booking-wrapper">
+        <div class="gx-main-container">
+            
+            <div class="gx-side-banner">
+                <div class="gx-banner-content">
+                    <p style="letter-spacing: 5px; font-size: 10px; color: var(--gx-gold); margin:0;">SINCE 2024</p>
+                    <h1>GLOWX STUDIO</h1>
+                </div>
+            </div>
+
+            <div class="gx-form-container">
+                <h2 class="gx-section-title">Reservation</h2>
+
+                <form id="reservationForm">
+                    <div class="gx-input-group">
+                        <input type="text" id="custName" class="gx-input-field" placeholder=" " required>
+                        <label>Guest Name</label>
+                    </div>
+
+                    <div class="gx-input-group">
+                        <input type="tel" id="custPhone" class="gx-input-field" placeholder=" " required>
+                        <label>Contact Number</label>
+                    </div>
+
+                    <div class="gx-input-group">
+                        <select id="custService" class="gx-input-field" required>
+                            <option value="" disabled selected hidden></option>
+                            <optgroup label="—— HAIR ARTISTRY ——">
+                                <option>Signature Haircut & Style</option>
+                                <option>Luxury Keratin Treatment</option>
+                                <option>Advanced Hair Botox</option>
+                                <option>Premium Global Color</option>
+                            </optgroup>
+                            <optgroup label="—— LUXURY FACIALS ——">
+                                <option>Hydra Glow Therapy</option>
+                                <option>24K Gold Brightening Facial</option>
+                                <option>Deep Detox Cleansing</option>
+                            </optgroup>
+                            <optgroup label="—— PROFESSIONAL MAKEUP ——">
+                                <option>Royal Bridal Makeup</option>
+                                <option>Glamorous Party Look</option>
+                                <option>Airbrush Flawless Finish</option>
+                            </optgroup>
+                        </select>
+                        <label>Selection of Service</label>
+                    </div>
+
+                    <div class="gx-input-group">
+                        <input type="date" id="bookingDate" class="gx-input-field" required>
+                        <label>Preferred Date</label>
+                    </div>
+
+                    <span class="gx-time-title">SELECT TIME SLOT</span>
+                    <div class="gx-time-grid">
+                        <div class="gx-time-chip">10:00 AM</div>
+                        <div class="gx-time-chip">12:30 PM</div>
+                        <div class="gx-time-chip">02:00 PM</div>
+                        <div class="gx-time-chip">04:30 PM</div>
+                        <div class="gx-time-chip">06:00 PM</div>
+                        <div class="gx-time-chip">08:30 PM</div>
+                    </div>
+                    <input type="hidden" id="selectedTime">
+
+                    <button type="submit" id="submitBtn" class="gx-submit-btn">Confirm Reservation</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Supabase Init
+        const SUPA_URL = 'https://gshfphlirunwzghugpyh.supabase.co'; 
+        const SUPA_KEY = 'sb_publishable_JJUoQ771Sy0KJgdUOnFD_g_VIkpeB5X'; 
+        const client = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+
+        // Time Selection Logic
+        const chips = document.querySelectorAll('.gx-time-chip');
+        const timeInput = document.getElementById('selectedTime');
+
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => c.classList.remove('is-active'));
+                chip.classList.add('is-active');
+                timeInput.value = chip.innerText;
+            });
+        });
+
+        // Form Submission
+        const form = document.getElementById('reservationForm');
+        const btn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if(!timeInput.value) { 
+                Swal.fire({ title: 'Wait!', text: 'Please choose a time slot.', icon: 'warning', background: '#111', color: '#fff' });
+                return; 
+            }
+
+            const bookingData = {
+                customer_name: document.getElementById('custName').value,
+                phone: document.getElementById('custPhone').value,
+                service_name: document.getElementById('custService').value,
+                booking_date: document.getElementById('bookingDate').value,
+                booking_time: timeInput.value,
+                status: 'Pending'
+            };
+
+            btn.innerText = "RESERVING...";
+            btn.disabled = true;
+
+            try {
+                const { data, error } = await client
+                    .from('bookings')
+                    .insert([bookingData])
+                    .select();
+
+                if (error) throw error;
+
+                // --- DATA SHOW IN CONSOLE ---
+                console.log("✅ Reservation Recorded in Supabase:", data);
+
+                Swal.fire({
+                    title: 'Success!',
+                    text: '✨ Your luxury session is reserved.',
+                    icon: 'success',
+                    background: '#111',
+                    color: '#fff',
+                    confirmButtonColor: '#b8926a'
+                }).then(() => {
+                    window.location.href = 'dashboard.html'; // Redirect to dashboard
+                });
+
+                form.reset();
+                chips.forEach(c => c.classList.remove('is-active'));
+
+            } catch (err) {
+                console.error("❌ Error:", err.message);
+                Swal.fire({ title: 'Failed', text: err.message, icon: 'error', background: '#111', color: '#fff' });
+            } finally {
+                btn.innerText = "Confirm Reservation";
+                btn.disabled = false;
+            }
+        });
+
+        // Set Minimum Date to Today
+        document.getElementById('bookingDate').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>

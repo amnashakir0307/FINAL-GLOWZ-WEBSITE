@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowX - Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1a1a1a;
+            --gold: #c5a059;
+            --text-gray: #a8a8a8;
+            --white: #ffffff;
+            --sidebar-width: 260px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+        body { background: var(--bg-dark); color: var(--white); min-height: 100vh; overflow-x: hidden; }
+
+        .dashboard-container { display: flex; min-height: 100vh; }
+
+        /* ============ SIDEBAR ============ */
+        .sidebar {
+            width: var(--sidebar-width); background: var(--bg-card);
+            padding: 30px 20px; display: flex; flex-direction: column;
+            border-right: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        
+        /* Circular Logo */
+        .brand-logo {
+            width: 100px; height: 100px; border-radius: 50%;
+            border: 2px solid var(--gold); margin: 0 auto 30px;
+            object-fit: cover; background: #fff;
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.3);
+        }
+
+        .user-info { text-align: center; margin-bottom: 30px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+        .user-info h4 { color: var(--gold); font-family: 'Playfair Display', serif; }
+
+        .menu-list { list-style: none; flex-grow: 1; }
+        .menu-link {
+            display: flex; align-items: center; gap: 12px; color: var(--text-gray);
+            text-decoration: none; padding: 12px 15px; border-radius: 8px; transition: 0.3s;
+            margin-bottom: 5px;
+        }
+        .menu-link:hover, .menu-link.active { background: rgba(197, 160, 89, 0.1); color: var(--gold); }
+
+        /* ============ MAIN CONTENT ============ */
+        .main-content { flex: 1; padding: 40px; }
+        .tab-pane { display: none; animation: fadeIn 0.4s ease; }
+        .tab-pane.active { display: block; }
+
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .header-top h2 { font-family: 'Playfair Display', serif; color: var(--gold); }
+
+        /* Card & Tables */
+        .card-container { background: var(--bg-card); padding: 25px; border-radius: 15px; border: 1px solid #333; overflow-x: auto; margin-bottom: 30px; }
+        .styled-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        .styled-table th { text-align: left; padding: 15px; color: var(--gold); border-bottom: 1px solid #333; }
+        .styled-table td { padding: 15px; border-bottom: 1px solid #222; font-size: 14px; }
+
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .badge-paid { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+        .badge-history { background: rgba(197, 160, 89, 0.2); color: var(--gold); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .dashboard-container { flex-direction: column; }
+            .sidebar { width: 100%; flex-direction: row; padding: 10px; height: auto; }
+            .user-info, .brand-logo, .menu-link span { display: none; }
+            .menu-list { display: flex; width: 100%; justify-content: space-around; }
+            .main-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <img src="imgs glowz/LuZkud.jpg" class="brand-logo" alt="Logo">
+        <div class="user-info">
+            <h4 id="userNameDisplay">Sarah Johnson</h4>
+            <p style="color: var(--text-gray); font-size: 12px;">GlowX Member</p>
+        </div>
+
+        <ul class="menu-list">
+            <li><a href="#" class="menu-link active" onclick="showTab('Appointments', this)"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a></li>
+            <li><a href="#" class="menu-link" onclick="showTab('History', this)"><i class="fa-solid fa-clock-rotate-left"></i> <span>My History</span></a></li>
+            <li><a href="services.html" class="menu-link"><i class="fa-solid fa-wand-sparkles"></i> <span>All Services</span></a></li>
+            <li><a href="booking.html" class="menu-link"><i class="fa-solid fa-calendar-check"></i> <span>Book Now</span></a></li>
+            <li><a href="feedback.html" class="menu-link"><i class="fa-solid fa-comment-dots"></i> <span>Feedback</span></a></li>
+            <li><a href="#" onclick="handleLogout()" class="menu-link"><i class="fa-solid fa-power-off"></i> <span>Logout</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="header-top">
+            <div>
+                <h2 id="welcomeText">Hello, Sarah!</h2>
+                <p style="color: var(--text-gray);">Here is your luxury beauty summary.</p>
+            </div>
+        </header>
+
+        <div id="Appointments" class="tab-pane active">
+            <h3 style="margin-bottom: 20px; font-family: 'Playfair Display';">Active Bookings</h3>
+            <div class="card-container">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Stylist</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Hydra Glow Facial</strong></td>
+                            <td>Jan 15, 2026</td>
+                            <td>Zara Allen</td>
+                            <td><span class="badge badge-history">Confirmed</span></td>
+                        </tr>
+                         <tr>
+                            <td><strong>Hydra Glow Facial</strong></td>
+                            <td>Jan 15, 2026</td>
+                            <td>Zara Allen</td>
+                            <td><span class="badge badge-history">Confirmed</span></td>
+                        </tr>
+                         <tr>
+                            <td><strong>Hydra Glow Facial</strong></td>
+                            <td>Jan 15, 2026</td>
+                            <td>Zara Allen</td>
+                            <td><span class="badge badge-history">Confirmed</span></td>
+                        </tr>
+                         <tr>
+                            <td><strong>Hydra Glow Facial</strong></td>
+                            <td>Jan 15, 2026</td>
+                            <td>Zara Allen</td>
+                            <td><span class="badge badge-history">Confirmed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="History" class="tab-pane">
+            <h3 style="margin-bottom: 20px; font-family: 'Playfair Display';">Service History & Payments</h3>
+            <div class="card-container">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Service ID</th>
+                            <th>Past Service</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Payment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#GX-8801</td>
+                            <td>Hair Botox Treatment</td>
+                            <td>Dec 10, 2025</td>
+                            <td>$120.00</td>
+                            <td><span class="badge badge-paid">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td>#GX-8752</td>
+                            <td>Acrylic Nail Art</td>
+                            <td>Nov 22, 2025</td>
+                            <td>$45.00</td>
+                            <td><span class="badge badge-paid">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td>#GX-8640</td>
+                            <td>Bridal Makeup Trial</td>
+                            <td>Oct 05, 2025</td>
+                            <td>$80.00</td>
+                            <td><span class="badge badge-paid">Paid</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    // Tab switching logic
+    function showTab(tabId, element) {
+        document.querySelectorAll('.tab-pane').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.menu-link').forEach(link => link.classList.remove('active'));
+        
+        document.getElementById(tabId).classList.add('active');
+        element.classList.add('active');
+    }
+
+    // Load User Name
+    function loadUser() {
+        const name = localStorage.getItem('glowx_user_name') || "Valued Client";
+        document.getElementById('userNameDisplay').innerText = name;
+        document.getElementById('welcomeText').innerText = `Hello, ${name}!`;
+    }
+
+    function handleLogout() {
+        localStorage.removeItem('glowx_user_name');
+        window.location.href = "login.html";
+    }
+
+    window.onload = loadUser;
+</script>
+
+</body>
+</html>

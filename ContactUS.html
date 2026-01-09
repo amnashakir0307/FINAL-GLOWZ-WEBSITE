@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | GlowX Luxury Salon</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== LUXURY THEME VARIABLES ===== */
+        :root {
+            --gx-bg-nude: #d2bfa9;      /* Aapka Nude Background */
+            --gx-dark-brown: #3f342b;   /* Luxury Dark */
+            --gx-gold: #c59d5f;         /* GlowX Gold */
+            --gx-gold-hover: #b58a4a;
+            --gx-white: #ffffff;
+            --gx-soft-text: #6b5645;
+        }
+
+        /* ===== RESET ===== */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--gx-bg-nude);
+            color: var(--gx-dark-brown);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .gx-hero {
+            height: 45vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url("imgs glowz/extraficl.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Luxury Parallax Effect */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .gx-hero h1 {
+            color: var(--gx-gold);
+            font-family: 'Cinzel', serif;
+            font-size: clamp(30px, 8vw, 50px);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* ===== CONTACT LAYOUT ===== */
+        .gx-contact-section {
+            padding: 80px 8%;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* ===== FORM BOX ===== */
+        .gx-form-container h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            color: var(--gx-dark-brown);
+            margin-bottom: 10px;
+        }
+
+        .gx-form-container p {
+            color: var(--gx-soft-text);
+            margin-bottom: 30px;
+        }
+
+        .gx-input-field {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            background: var(--gx-white);
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .gx-input-field:focus {
+            border-color: var(--gx-gold);
+            box-shadow: 0 0 10px rgba(197, 157, 95, 0.2);
+        }
+
+        .gx-textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .gx-btn-gold {
+            background: var(--gx-gold);
+            color: var(--gx-white);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+        }
+
+        .gx-btn-gold:hover {
+            background: var(--gx-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ===== INFO CARDS ===== */
+        .gx-info-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .gx-info-item {
+            background: #fdfaf7; /* Soft light beige */
+            padding: 25px;
+            border-radius: 12px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            border-left: 5px solid var(--gx-gold);
+            transition: 0.3s;
+        }
+
+        .gx-info-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gx-icon-box {
+            font-size: 26px;
+            color: var(--gx-gold);
+        }
+
+        .gx-info-text h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .gx-info-text p {
+            font-size: 14px;
+            color: var(--gx-soft-text);
+        }
+
+        /* ===== MAP SECTION ===== */
+        .gx-map-container {
+            padding: 0 8% 80px;
+        }
+
+        .gx-map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* ===== FOOTER ===== */
+        .gx-footer {
+            background: #1a1a1a;
+            color: #aaa;
+            padding: 60px 8% 30px;
+        }
+
+        .gx-footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .gx-footer h3 {
+            color: var(--gx-gold);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 20px;
+        }
+
+        .gx-footer a {
+            display: block;
+            text-decoration: none;
+            color: #aaa;
+            margin-bottom: 12px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .gx-footer a:hover {
+            color: var(--gx-gold);
+            padding-left: 5px;
+        }
+
+        .gx-copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .gx-contact-section { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .gx-hero { height: 35vh; }
+            .gx-hero h1 { font-size: 32px; }
+            .gx-contact-section { padding: 50px 5%; }
+            .gx-info-item { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="gx-hero">
+        <h1>Contact Us</h1>
+    </section>
+
+    <section class="gx-contact-section">
+
+        <div class="gx-form-container">
+            <h2>Get In Touch</h2>
+            <p>Feel free to contact GlowX for luxury bookings and personalized queries.</p>
+
+            <form action="#">
+                <input type="text" class="gx-input-field" placeholder="Your Name" required>
+                <input type="email" class="gx-input-field" placeholder="Email Address" required>
+                <input type="text" class="gx-input-field" placeholder="Subject">
+                <textarea class="gx-textarea gx-input-field" placeholder="Your Message" required></textarea>
+                <button type="submit" class="gx-btn-gold">Send Message</button>
+            </form>
+        </div>
+
+        <div class="gx-info-stack">
+            <div class="gx-info-item">
+                <div class="gx-icon-box">📞</div>
+                <div class="gx-info-text">
+                    <h4>Phone Number</h4>
+                    <p>0301-1234567</p>
+                </div>
+            </div>
+
+            <div class="gx-info-item">
+                <div class="gx-icon-box">📧</div>
+                <div class="gx-info-text">
+                    <h4>Email Address</h4>
+                    <p>info@glowxsalon.com</p>
+                </div>
+            </div>
+
+            <div class="gx-info-item">
+                <div class="gx-icon-box">📍</div>
+                <div class="gx-info-text">
+                    <h4>Our Location</h4>
+                    <p>Karachi • Lahore • Nazeerabad</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="gx-map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.123456789!2d67.0123456789!3d24.8123456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ4JzQ0LjQiTiA2N8KwMDAnNDQuNCJF!5e0!3m2!1sen!2spk!4v1625000000000!5m2!1sen!2spk"></iframe>
+    </section>
+
+    <footer class="gx-footer">
+        <div class="gx-footer-grid">
+            <div>
+                <h3>GlowX Luxury Salon</h3>
+                <p>Redefining beauty and grooming with our premium signature services.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#">Home</a>
+                <a href="#">Services</a>
+                <a href="#">Gallery</a>
+                <a href="#">Contact</a>
+            </div>
+
+            <div>
+                <h3>Get In Touch</h3>
+                <p>📍 Pakistan</p>
+                <p>📞 0301-1234567</p>
+                <p>📧 info@glowxsalon.com</p>
+            </div>
+        </div>
+
+        <div class="gx-copyright">
+            © 2026 GlowX Luxury Salon | All Rights Reserved
+        </div>
+    </footer>
+
+</body>
+</html>

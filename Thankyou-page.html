@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | GlowX Salon</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #121212;      /* Deep Black */
+            --card-bg: #1a1a1a;      /* Slightly lighter black */
+            --gold: #c5a059;         /* Signature Gold */
+            --gold-dark: #8a6d3b;    /* Darker Gold */
+            --text-gray: #a8a8a8;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Thank You Card */
+        .thank-you-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            border: 2px solid var(--gold);
+            overflow: hidden;
+        }
+
+        /* Animated Background Pattern */
+        .thank-you-card::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.05) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-section img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            background: white;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.3);
+        }
+
+        .icon-check {
+            font-size: 60px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: block;
+            text-shadow: 0 0 15px rgba(197, 160, 89, 0.5);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--gold);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        p {
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 35px;
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 14px 25px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: 0.3s ease;
+            border-radius: 8px;
+            border: 1px solid var(--gold);
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+        }
+
+        .btn-outline {
+            color: var(--gold);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(197, 160, 89, 0.1);
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        /* Floating GlowX Text Decoration */
+        .decoration {
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 80px;
+            color: rgba(197, 160, 89, 0.03);
+            z-index: 0;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .deco-top { top: 10px; right: -30px; transform: rotate(-15deg); }
+        .deco-bottom { bottom: 10px; left: -30px; transform: rotate(15deg); }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .thank-you-card { padding: 30px 20px; }
+            h1 { font-size: 26px; }
+            .btn-container { flex-direction: column; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="thank-you-card">
+        <div class="decoration deco-top">GlowX</div>
+        <div class="decoration deco-bottom">Luxury</div>
+        
+        <div class="content-wrapper">
+            <div class="logo-section">
+                <img src="imgs glowz/LuZkud.jpg" alt="GlowX Salon Logo">
+            </div>
+
+            <i class="fa-solid fa-circle-check icon-check"></i>
+
+            <h1>Thank You!</h1>
+            <p>Aapki request humein mil gayi hai. GlowX ki premium team jald hi aap se raabta karegi taake aapka luxury experience confirm kiya ja sakay.</p>
+
+            <div class="btn-container">
+                <a href="index.html" class="btn btn-primary">Back to Home</a>
+                <a href="services.html" class="btn btn-outline">Our Services</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

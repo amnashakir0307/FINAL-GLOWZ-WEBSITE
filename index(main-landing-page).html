@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowX Salon | Luxury Experience</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #b8926a;
+            --dark-gold: #c9a24d;
+            --bg-dark: #1a1a1a;
+            --text-light: #e5dfdf;
+            --overlay: rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* --- Loader --- */
+        #loader-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: transform 1s cubic-bezier(1, 0, 0, 1);
+        }
+
+        .loaded #loader-screen { transform: translateY(-100%); }
+
+        .loader-bar {
+            width: 200px;
+            height: 1px;
+            background: rgba(217, 197, 178, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .loader-bar::after {
+            content: '';
+            position: absolute;
+            left: -100%;
+            width: 100%; height: 100%;
+            background: #D9C5B2;
+            animation: loading 2s infinite;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            50% { left: 0; }
+            100% { left: 100%; }
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+        }
+
+        .logo img { height: 40px; }
+
+        nav ul { display: flex; list-style: none; gap: 25px; }
+
+        nav ul li a {
+            color: #fff; text-decoration: none;
+            font-size: 11px; text-transform: uppercase;
+            letter-spacing: 2px; transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--gold); }
+
+        .book-now-top {
+            border: 1px solid var(--gold);
+            padding: 10px 25px;
+            color: #fff; text-decoration: none;
+            font-size: 11px; text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .book-now-top:hover { background: var(--gold); }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .slider-container {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80') center/cover;
+        }
+
+        .slider-container::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--overlay);
+        }
+
+        .hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(32px, 8vw, 64px);
+            letter-spacing: 12px;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            font-size: 14px;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            font-weight: 300;
+            color: var(--gold);
+        }
+
+        .cta-button {
+            padding: 15px 45px;
+            background: var(--gold);
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.4s;
+            border: 1px solid var(--gold);
+        }
+
+        /* --- FAQ Section --- */
+        .faq {
+            background: #d2bfa9;
+            color: #4A3F35;
+            padding: 100px 20px;
+        }
+
+        .faq-container { max-width: 800px; margin: 0 auto; }
+
+        .faq h1 { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 40px; text-align: center; }
+
+        .faq-item {
+            background: #fff;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .faq-item button {
+            width: 100%; border: none; background: none;
+            display: flex; justify-content: space-between;
+            font-size: 16px; cursor: pointer; color: #4A3F35; font-weight: 600;
+        }
+
+        .faq-answer { display: none; padding-top: 15px; color: #6b4f4f; line-height: 1.6; }
+
+        /* --- Footer --- */
+        .glowx-footer {
+            background: #111;
+            padding: 80px 5% 20px;
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 { color: var(--gold); margin-bottom: 20px; text-transform: uppercase; font-size: 16px; }
+
+        .footer-col ul { list-style: none; }
+
+        .footer-col ul li { margin-bottom: 10px; }
+
+        .footer-col ul li a { color: #888; text-decoration: none; font-size: 13px; transition: 0.3s; }
+
+        .footer-col ul li a:hover { color: var(--gold); padding-left: 5px; }
+
+        /* --- Chatbot --- */
+        #chatbot-btn {
+            position: fixed; bottom: 25px; right: 25px;
+            background: var(--gold); width: 60px; height: 60px;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 24px; cursor: pointer;
+            z-index: 1000; box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+
+        #chatbot {
+            position: fixed; bottom: 100px; right: 25px;
+            width: 350px; height: 450px; background: #000;
+            border: 1px solid #333; border-radius: 15px;
+            display: none; flex-direction: column; z-index: 1000;
+        }
+
+        .chat-header { background: #111; padding: 15px; display: flex; justify-content: space-between; color: var(--gold); border-radius: 15px 15px 0 0; }
+
+        .chat-body { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+
+        .msg { padding: 8px 12px; border-radius: 10px; max-width: 80%; font-size: 13px; }
+
+        .bot { background: #222; color: var(--gold); align-self: flex-start; }
+
+        .user { background: var(--gold); color: #000; align-self: flex-end; }
+
+        .chat-footer { padding: 15px; display: flex; gap: 5px; background: #111; }
+
+        .chat-footer input { flex: 1; padding: 8px; border-radius: 5px; border: none; outline: none; }
+
+        .chat-footer button { background: var(--gold); border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero-content h1 { letter-spacing: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader-screen">
+        <div class="welcome-text" style="color: #D9C5B2; letter-spacing: 8px; font-size: 18px;">GLOWX</div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <h2 style="font-family: 'Cinzel'; color: #fff; letter-spacing: 3px;">GLOWX</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#" class="book-now-top">Book Now</a>
+    </header>
+
+    <section class="hero-section">
+        <div class="slider-container"></div>
+        <div class="hero-content">
+            <h1>GLOWX SALON</h1>
+            <h2>Experience the Radiance.</h2>
+            <a href="#" class="cta-button">Book Appointment</a>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="faq-container">
+            <h1>Expert Care FAQ</h1>
+            <div class="faq-item">
+                <button>What services does Glowx offer? <span>+</span></button>
+                <div class="faq-answer">We offer premium hair styling, professional nail art, luxury facials, and bridal makeup packages.</div>
+            </div>
+            <div class="faq-item">
+                <button>Do I need to book in advance? <span>+</span></button>
+                <div class="faq-answer">Yes, we recommend booking at least 48 hours in advance to ensure your preferred time slot.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="glowx-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 style="font-family: 'Cinzel'; color: #fff;">GLOWX</h3>
+                <p style="color: #666; font-size: 13px; line-height: 1.6;">Luxury beauty studio specializing in transformative hair and skin treatments.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="#">Our Services</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Member Deals</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p style="color: #666; font-size: 13px;">Karachi, Pakistan<br>WhatsApp: +92 300 1234567</p>
+            </div>
+        </div>
+        <div style="text-align: center; color: #444; font-size: 10px; border-top: 1px solid #222; padding-top: 20px;">
+            &copy; 2026 GLOWX SALON & STUDIO
+        </div>
+    </footer>
+
+    <div id="chatbot-btn">💬</div>
+    <div id="chatbot">
+        <div class="chat-header">
+            <span>Glowx Assistant</span>
+            <span onclick="toggleChat()" style="cursor: pointer;">✕</span>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="msg bot">Hello! How can I help you sparkle today? ✨</div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="userInput" placeholder="Ask about prices...">
+            <button onclick="sendMsg()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // Loader removal
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.body.classList.add('loaded');
+            }, 1500);
+        });
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-item button').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = button.nextElementSibling;
+                const isOpen = answer.style.display === 'block';
+                answer.style.display = isOpen ? 'none' : 'block';
+                button.querySelector('span').textContent = isOpen ? '+' : '−';
+            });
+        });
+
+        // Chatbot logic
+        const chatbot = document.getElementById('chatbot');
+        const chatBody = document.getElementById('chatBody');
+
+        function toggleChat() {
+            chatbot.style.display = chatbot.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        document.getElementById('chatbot-btn').onclick = toggleChat;
+
+        function sendMsg() {
+            const input = document.getElementById('userInput');
+            const val = input.value.trim();
+            if (!val) return;
+
+            addMsg(val, 'user');
+            input.value = '';
+
+            setTimeout(() => {
+                let reply = "I'm not sure about that, but you can call us at +92 300 1234567!";
+                if(val.toLowerCase().includes('price')) reply = "Our haircuts start from 1,500 PKR and Facials from 2,000 PKR.";
+                if(val.toLowerCase().includes('service')) reply = "We offer Hair, Nails, Skin, and Bridal services.";
+                
+                addMsg(reply, 'bot');
+            }, 800);
+        }
+
+        function addMsg(text, sender) {
+            const div = document.createElement('div');
+            div.className = `msg ${sender}`;
+            div.textContent = text;
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+    </script>
+</body>
+</html>

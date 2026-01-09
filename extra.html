@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowX Salon | Luxury Experience</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <style>
+        :root {
+            --gold: #b8926a;
+            --dark-gold: #c5a059;
+            --light-beige: #D9C5B2;
+            --bg-beige: #f3ede7;
+            --black: #1a1a1a;
+            --pure-black: #050505;
+            --overlay: rgba(0, 0, 0, 0.7);
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fcfcfc; color: var(--black); overflow-x: hidden; }
+
+        /* --- LOADER --- */
+        #loader-screen {
+            position: fixed; inset: 0; background-color: var(--black);
+            display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 10000;
+            transition: transform 1s cubic-bezier(1, 0, 0, 1);
+        }
+        .loader-bar { width: 200px; height: 1px; background: rgba(217, 197, 178, 0.2); position: relative; overflow: hidden; margin-top: 20px; }
+        .loader-bar::after { content: ''; position: absolute; left: -100%; width: 100%; height: 100%; background: var(--light-beige); animation: loading 2s infinite; }
+        @keyframes loading { 0% { left: -100%; } 100% { left: 100%; } }
+        .loaded #loader-screen { transform: translateY(-100%); }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed; top: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center; z-index: 100; transition: 0.4s;
+        }
+        header.scrolled { background: rgba(0,0,0,0.95); padding: 10px 5%; }
+        .logo img { height: 45px; }
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav ul li a { color: #fff; text-decoration: none; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; }
+        .book-now-top { border: 1px solid var(--gold); padding: 10px 25px; color: #fff; text-decoration: none; font-size: 11px; text-transform: uppercase; transition: 0.3s; }
+        .book-now-top:hover { background: var(--gold); color: #000; }
+
+        /* --- HERO SLIDER --- */
+        .slider-wrapper { position: relative; height: 100vh; width: 100%; overflow: hidden; }
+        .slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: 2s; }
+        .slide.active { opacity: 1; }
+        .slider-wrapper::after { content: ''; position: absolute; inset: 0; background: var(--overlay); }
+        .hero-content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; z-index: 5; }
+        .hero-content h1 { font-family: 'Cinzel'; font-size: clamp(35px, 6vw, 65px); letter-spacing: 12px; }
+
+        /* --- TESTIMONIAL SLIDER CSS --- */
+        .testimonial-section { padding: 100px 0; background-color: var(--bg-beige); display: flex; flex-direction: column; align-items: center; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-family: 'Playfair Display', serif; font-size: 38px; letter-spacing: 4px; text-transform: uppercase; color: var(--black); }
+        .section-title span { font-size: 12px; letter-spacing: 5px; color: var(--dark-gold); text-transform: uppercase; }
+
+        .slider-container { display: flex; width: 90%; max-width: 1100px; height: 500px; gap: 15px; }
+        .card { 
+            position: relative; flex: 1; height: 100%; overflow: hidden; cursor: pointer; border-radius: 10px; 
+            transition: all 0.7s cubic-bezier(0.25, 1, 0.35, 1); filter: grayscale(80%); border: 1px solid rgba(197, 160, 89, 0.2); 
+        }
+        .card:hover { flex: 4; filter: grayscale(0%); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        
+        /* IMAGE FIX APPLIED HERE */
+        .card img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            object-position: top center; /* FIXED: Sar hamesha top par rahega */
+            transition: 0.7s ease; 
+        }
+        .card:hover img { transform: scale(1.05); }
+
+        .card-content { 
+            position: absolute; bottom: 0; left: 0; right: 0; color: white; opacity: 0; 
+            transform: translateY(20px); transition: 0.5s ease; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 30px 20px; 
+        }
+        .card:hover .card-content { opacity: 1; transform: translateY(0); }
+        .card-content h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--dark-gold); }
+        .card-content p { font-size: 13px; font-weight: 300; margin-top: 5px; }
+
+        .card-label { 
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%) rotate(-90deg); 
+            white-space: nowrap; color: var(--dark-gold); font-weight: 600; letter-spacing: 4px; 
+            text-transform: uppercase; font-size: 14px; transition: 0.3s; 
+        }
+        .card:hover .card-label { opacity: 0; }
+
+        /* --- BOOKING SECTION --- */
+        #booking-section { padding: 100px 5%; background-color: var(--pure-black); display: flex; justify-content: center; }
+        .booking-container { 
+            display: flex; max-width: 1000px; width: 100%; background: var(--white); 
+            border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .booking-info { 
+            flex: 1; background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800');
+            background-size: cover; background-position: center; padding: 40px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .booking-form { flex: 1.2; padding: 40px; background: #fff; }
+        .booking-form h2 { font-family: 'Cinzel'; margin-bottom: 20px; color: var(--black); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 10px; font-weight: 700; color: #777; text-transform: uppercase; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; outline: none; background: #fdfdfd; }
+        .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+        .time-slot { padding: 10px; border: 1px solid #ddd; border-radius: 8px; text-align: center; font-size: 11px; cursor: pointer; transition: 0.3s; }
+        .time-slot.selected { background: var(--gold); color: white; border-color: var(--gold); }
+        .btn-confirm { width: 100%; padding: 15px; background: var(--black); color: var(--gold); border: none; font-weight: 700; border-radius: 8px; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+        .btn-confirm:hover { background: var(--gold); color: #fff; }
+
+        /* --- FAQ & CHATBOT & FOOTER --- */
+        .faq { padding: 80px 20px; text-align: center;background-color: var(--pure-black); }
+        .faq h2 { font-family: 'Playfair Display'; font-size: 36px; margin-bottom: 30px; color:#888}
+        .faq-item { max-width: 800px; margin: 10px auto; ; border: 2px solid #b8926a; border-radius: 10px; padding: 15px; text-align: left;text-align: center }
+        .faq-btn { color:#888;width: 100%; background: none;text-align: center ;border: none; display: flex; justify-content: space-between; font-weight: 600; cursor: pointer;text-align: center }
+        .faq-ans { display: none; padding-top: 10px; color: #666; font-size: 14px;text-align: center; }
+
+        footer { background: var(--pure-black); color: #fff; padding: 60px 5% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-col h3 { color: var(--gold); font-family: 'Cinzel'; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col a { color: #888; text-decoration: none; font-size: 13px; transition: 0.3s; }
+        .footer-col a:hover { color: var(--gold); }
+
+        #chatbot-btn { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: var(--gold); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #fff; font-size: 24px; cursor: pointer; z-index: 1000; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        #chatbot { position: fixed; bottom: 100px; right: 30px; width: 320px; height: 450px; background: #fff; border-radius: 20px; display: none; flex-direction: column; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; }
+        .chat-header { background: var(--black); color: var(--gold); padding: 15px; display: flex; justify-content: space-between; }
+        .chat-body { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column-reverse; gap: 10px; background: #f9f9f9; }
+        .msg { padding: 10px; border-radius: 10px; font-size: 13px; max-width: 80%; }
+        .bot { background: #eee; align-self: flex-start; }
+        .user { background: var(--gold); color: #fff; align-self: flex-end; }
+
+        @media (max-width: 768px) { 
+            .slider-container { flex-direction: column; height: 800px; }
+            .card:hover { flex: 6; }
+            .card-label { transform: translateX(-50%) rotate(0deg); bottom: 20px; }
+            .booking-container { flex-direction: column; } 
+            .booking-info { height: 200px; } 
+        }
+    </style>
+</head>
+<body>
+
+    
+
+    <header id="main-header">
+        <div class="logo"><img src="imgs glowz/LuZkud.jpg" alt="GlowX"></div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#booking-section">Booking</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#booking-section" class="book-now-top">Book Now</a>
+    </header>
+
+    <section class="slider-wrapper">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1787')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1974')"></div>
+        <div class="hero-content">
+            <h1>GLOWX SALON</h1>
+            <p style="letter-spacing: 5px; text-transform: uppercase; margin-top: 10px; color: var(--light-beige);">Luxury Redefined</p>
+            <a href="#booking-section" class="book-now-top" style="margin-top: 30px; display: inline-block;">Reserve Your Spot</a>
+        </div>
+    </section>
+
+    <section class="testimonial-section" id="testimonials">
+        <div class="section-title">
+            <span>Testimonials</span>
+            <h2>Client Stories</h2>
+        </div>
+
+        <div class="slider-container">
+            <div class="card">
+                <img src="imgs glowz/barat1.jpg" alt="Mike">
+                <div class="card-label">MIKE</div>
+                <div class="card-content">
+                    <h3>Mike D.</h3>
+                    <p>"Best grooming experience I've had. The attention to detail at GlowX is unmatched."</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="imgs glowz/walima.jpg" alt="Samite">
+                <div class="card-label">SAMITE</div>
+                <div class="card-content">
+                    <h3>Samite J.</h3>
+                    <p>"The facial treatments are pure luxury. My skin has never felt better."</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="imgs glowz/eng4.jpg" alt="Kaity">
+                <div class="card-label">KAITY</div>
+                <div class="card-content">
+                    <h3>Kaity R.</h3>
+                    <p>"Bridal makeup at GlowX was a dream come true."</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="imgs glowz/eng3.jpg" alt="Ryan">
+                <div class="card-label">RYAN</div>
+                <div class="card-content">
+                    <h3>Ryan K.</h3>
+                    <p>"A modern salon for the modern man. Seamless booking."</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="imgs glowz/eng4.jpg" alt="Lauren">
+                <div class="card-label">LAUREN</div>
+                <div class="card-content">
+                    <h3>Lauren M.</h3>
+                    <p>"Expert stylists who really listen. I love my transformation!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+</html>

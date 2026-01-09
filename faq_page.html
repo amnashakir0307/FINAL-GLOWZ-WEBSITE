@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowX | FAQ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables - Local to this page */
+        .gx-faq-wrapper {
+            --gx-gold: #c5a059;
+            --gx-bg: #121212;
+            --gx-card: #1a1a1a;
+            --gx-text: #ffffff;
+            --gx-muted: #a8a8a8;
+            
+            background-color: var(--gx-bg);
+            color: var(--gx-text);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            padding: 60px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gx-faq-container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .gx-faq-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: var(--gx-gold);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .gx-faq-subtitle {
+            color: var(--gx-muted);
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        /* Unique Class for FAQ Items */
+        .gx-accordion-item {
+            background: var(--gx-card);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .gx-accordion-item:hover {
+            border-color: var(--gx-gold);
+        }
+
+        .gx-accordion-header {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: var(--gx-text);
+            font-size: 16px;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .gx-accordion-icon {
+            color: var(--gx-gold);
+            font-size: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .gx-accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(197, 160, 89, 0.02);
+        }
+
+        .gx-accordion-text {
+            padding: 0 30px 25px 30px;
+            color: var(--gx-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Active State Classes */
+        .gx-accordion-item.is-active {
+            border-color: var(--gx-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .gx-accordion-item.is-active .gx-accordion-header {
+            color: var(--gx-gold);
+        }
+
+        .gx-accordion-item.is-active .gx-accordion-content {
+            max-height: 200px; /* Expands smoothly */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gx-faq-wrapper">
+        <div class="gx-faq-container">
+            <h1 class="gx-faq-title">Have Questions?</h1>
+            <p class="gx-faq-subtitle">Premium answers for your premium beauty experience.</p>
+
+            <div class="gx-accordion-item">
+                <button class="gx-accordion-header">
+                    What services does GlowX offer? 
+                    <span class="gx-accordion-icon">+</span>
+                </button>
+                <div class="gx-accordion-content">
+                    <p class="gx-accordion-text">
+                        We provide expert hair styling, professional nail art, advanced skin treatments, and premium makeup services.
+                    </p>
+                </div>
+            </div>
+
+            <div class="gx-accordion-item">
+                <button class="gx-accordion-header">
+                    Do I need to book an appointment? 
+                    <span class="gx-accordion-icon">+</span>
+                </button>
+                <div class="gx-accordion-content">
+                    <p class="gx-accordion-text">
+                        Yes, to ensure you get the full GlowX luxury experience, we recommend booking via your dashboard.
+                    </p>
+                </div>
+            </div>
+
+            <div class="gx-accordion-item">
+                <button class="gx-accordion-header">
+                    How long do results last? 
+                    <span class="gx-accordion-icon">+</span>
+                </button>
+                <div class="gx-accordion-content">
+                    <p class="gx-accordion-text">
+                        Depending on the service, results typically last 3-5 weeks with proper care.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll(".gx-accordion-header").forEach(button => {
+            button.addEventListener("click", () => {
+                const item = button.parentElement;
+                const icon = button.querySelector(".gx-accordion-icon");
+
+                // Toggle logic
+                const isActive = item.classList.contains("is-active");
+
+                // Close all other items
+                document.querySelectorAll(".gx-accordion-item").forEach(el => {
+                    el.classList.remove("is-active");
+                    el.querySelector(".gx-accordion-icon").textContent = "+";
+                });
+
+                if (!isActive) {
+                    item.classList.add("is-active");
+                    icon.textContent = "−";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

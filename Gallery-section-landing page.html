@@ -1,0 +1,228 @@
+<style>
+    /* Scoped Wrapper */
+    .gx-review-section {
+        --gx-gold: #c5a059;
+        --gx-gold-bright: #e6c68a;
+        --gx-dark: #0a0a0a;
+        
+        background-color: var(--gx-dark);
+        padding: 100px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Section Heading */
+    .gx-rev-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+    .gx-rev-header span {
+        color: var(--gx-gold);
+        letter-spacing: 6px;
+        font-size: 12px;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 10px;
+    }
+    .gx-rev-header h2 {
+        font-family: 'Cinzel', serif;
+        color: #fff;
+        font-size: clamp(28px, 5vw, 40px);
+        letter-spacing: 4px;
+        margin: 0;
+    }
+
+    .gx-rev-slider {
+        display: flex;
+        width: 95%;
+        max-width: 1200px;
+        height: 550px;
+        gap: 15px;
+    }
+
+    .gx-rev-card {
+        position: relative;
+        flex: 1;
+        height: 100%;
+        overflow: hidden;
+        cursor: pointer;
+        border-radius: 15px;
+        transition: all 0.7s cubic-bezier(0.25, 1, 0.35, 1);
+        border: 2px solid var(--gx-gold);
+        box-shadow: 0 0 15px rgba(197, 160, 89, 0.2);
+    }
+
+    .gx-rev-card:hover {
+        flex: 2.5; 
+        border-color: var(--gx-gold-bright);
+        box-shadow: 0 0 30px rgba(197, 160, 89, 0.4);
+    }
+
+    /* IMAGE STYLING: Balanced Close-up */
+    .gx-rev-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 15%; 
+        /* ZOOM KAM KAR DIYA: 1.1 se hata kar 1.05 kar diya */
+        transform: scale(1.05); 
+        transition: transform 1.2s cubic-bezier(0.25, 1, 0.35, 1);
+    }
+
+    /* HOVER ZOOM: Bilkul minor (Sirf 0.03 ka izafa) */
+    .gx-rev-card:hover img {
+        transform: scale(1.08); 
+    }
+
+    /* Labels - GOLDEN */
+    .gx-rev-label {
+        position: absolute;
+        bottom: 60px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-90deg);
+        white-space: nowrap;
+        color: var(--gx-gold);
+        font-weight: 700;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        font-size: 11px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+        transition: 0.3s;
+        z-index: 5;
+    }
+
+    .gx-rev-card:hover .gx-rev-label {
+        opacity: 0;
+    }
+
+    /* Content Overlay */
+    .gx-rev-content {
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        padding: 80px 25px 30px;
+        background: linear-gradient(to top, rgba(0,0,0,1) 20%, rgba(0,0,0,0.8) 50%, transparent 100%);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.5s ease 0.1s;
+        z-index: 10;
+    }
+
+    .gx-rev-card:hover .gx-rev-content {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .gx-rev-content h3 {
+        font-family: 'Cinzel', serif;
+        font-size: 20px;
+        color: var(--gx-gold-bright);
+        margin-bottom: 8px;
+    }
+
+    .gx-rev-content p {
+        font-size: 13px;
+        line-height: 1.6;
+        color: #fff;
+        font-weight: 300;
+    }
+
+    /* LUXURY BUTTON ANIMATION */
+    .gx-view-btn {
+        margin-top: 60px;
+        padding: 18px 50px;
+        border: 2px solid var(--gx-gold);
+        color: var(--gx-gold);
+        text-decoration: none;
+        font-family: 'Cinzel', serif;
+        font-size: 13px;
+        letter-spacing: 4px;
+        position: relative;
+        overflow: hidden;
+        transition: 0.5s;
+        z-index: 1;
+    }
+
+    .gx-view-btn::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: var(--gx-gold);
+        transition: 0.5s;
+        z-index: -1;
+    }
+
+    .gx-view-btn:hover {
+        color: #000;
+    }
+
+    .gx-view-btn:hover::before {
+        left: 0;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .gx-rev-slider { flex-direction: column; height: auto; min-height: 1100px; gap: 20px; }
+        .gx-rev-card { flex: 1; min-height: 200px; }
+        .gx-rev-card:hover { flex: 2; }
+        .gx-rev-label { transform: translateX(-50%) rotate(0deg); bottom: 20px; }
+    }
+</style>
+
+<section class="gx-review-section">
+    <div class="gx-rev-header">
+        <span>Luxury Experiences</span>
+        <h2>CLIENT STORIES</h2>
+    </div>
+
+    <div class="gx-rev-slider">
+        <div class="gx-rev-card">
+            <img src="imgs glowz/barat1.jpg" alt="Barat Glam">
+            <div class="gx-rev-label">BARAT GLAM</div>
+            <div class="gx-rev-content">
+                <h3>Ayesha K.</h3>
+                <p>"The most elegant and royal transformation for my big day."</p>
+            </div>
+        </div>
+        
+        <div class="gx-rev-card">
+            <img src="imgs glowz/walima.jpg" alt="Walima Glow">
+            <div class="gx-rev-label">WALIMA GLOW</div>
+            <div class="gx-rev-content">
+                <h3>Zainab R.</h3>
+                <p>"Soft, glowing, and sophisticated. Truly a dream look."</p>
+            </div>
+        </div>
+
+        <div class="gx-rev-card">
+            <img src="imgs glowz/eng4.jpg" alt="Nikah Queen">
+            <div class="gx-rev-label">NIKAH QUEEN</div>
+            <div class="gx-rev-content">
+                <h3>Sana M.</h3>
+                <p>"Royal vibes and perfect precision in every detail."</p>
+            </div>
+        </div>
+
+        <div class="gx-rev-card">
+            <img src="imgs glowz/eng3.jpg" alt="Groom Style">
+            <div class="gx-rev-label">GROOM STYLE</div>
+            <div class="gx-rev-content">
+                <h3>Hamza L.</h3>
+                <p>"Modern grooming at its finest. Highly professional."</p>
+            </div>
+        </div>
+
+        <div class="gx-rev-card">
+            <img src="imgs glowz/eng4.jpg" alt="Mehndi Vibes">
+            <div class="gx-rev-label">MEHNDI VIBES</div>
+            <div class="gx-rev-content">
+                <h3>Dua X.</h3>
+                <p>"Vibrant, fresh, and beautiful vibes for Mehndi."</p>
+            </div>
+        </div>
+    </div>
+
+    <a href="services.html" class="gx-view-btn">View All Services</a>
+</section>
