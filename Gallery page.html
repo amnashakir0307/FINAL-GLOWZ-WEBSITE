@@ -6,17 +6,76 @@
     <title>Gallery | GlowX Black & Gold Luxury</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
+<link rel="stylesheet" href="style1.css">
     <style>
         /* ===== BLACK & GOLD LUXURY THEME ===== */
         :root {
             --gx-black: #000000;         /* Pure Black */
-            --gx-dark-accent: #111111;   /* Soft Black for contrast */
+            --gx-dark-accent:#000000 ;   /* Soft Black for contrast */
             --gx-gold: #c59d5f;          /* Metallic Gold */
             --gx-gold-bright: #ffd700;   /* Bright Shine Gold */
             --gx-white: #ffffff;
         }
+ /* --- LOADER CSS START --- */
+        #loader-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: transform 1s cubic-bezier(1, 0, 0, 1);
+        }
 
+        .salon-logo-loader {
+            width: 120px;
+            filter: brightness(0) invert(1);
+            animation: fadeInOut 2s infinite ease-in-out;
+            margin-bottom: 30px;
+        }
+
+        .loader-bar {
+            width: 200px; height: 1px;
+            background: rgba(197, 160, 89, 0.2);
+            position: relative; overflow: hidden;
+        }
+
+        .loader-bar::after {
+            content: '';
+            position: absolute; left: -100%;
+            width: 100%; height: 100%;
+            background: #c5a059;
+            animation: loading 2s infinite;
+        }
+
+        .welcome-text {
+            margin-top: 20px;
+            color: #c5a059;
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            50% { left: 0; }
+            100% { left: 100%; }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Jab 'loaded' class add hogi toh loader upar chala jayega */
+        body.loaded #loader-screen {
+            transform: translateY(-100%);
+        }
+        /* --- LOADER CSS END --- */
         * {
             margin: 0;
             padding: 0;
@@ -29,7 +88,9 @@
             color: var(--gx-white);
             overflow-x: hidden;
         }
-
+.glowx-footer {
+            background-color: #000000;
+        }
         /* ===== TOP ANNOUNCEMENT BAR ===== */
         .gx-top-bar {
             background-color: var(--gx-gold);
@@ -216,7 +277,13 @@
 </head>
 
 <body>
-
+<div id="loader-screen">
+    <!-- <div class="logo-container">
+        <img src="imgs glowz/LuZkud.jpg" alt="GLOWX" class="salon-logo-loader">
+    </div> -->
+    <div class="loader-bar"></div>
+    <div class="welcome-text">Glowx Salon</div>
+</div>
     <div class="gx-top-bar">
         Elite Black Edition • GlowX Luxury Salon
     </div>
@@ -226,7 +293,7 @@
             <div class="gx-nav-btn" onclick="scrollToSection('engagement')">Engagement</div>
             <div class="gx-nav-btn" onclick="scrollToSection('barat')">Barat</div>
             <div class="gx-nav-btn" onclick="scrollToSection('party')">Party Makeup</div>
-            <div class="gx-nav-btn" onclick="scrollToSection('mayoon')">Mayoon</div>
+            <div class="gx-nav-btn" onclick="scrollToSection('party')">soft makeup</div>
             <div class="gx-nav-btn" onclick="scrollToSection('mehndi')">Mehndi</div>
             <div class="gx-nav-btn" onclick="scrollToSection('hair')">Hairstyles</div>
         </div>
@@ -284,7 +351,84 @@
         </div>
     </section>
 
+      <section class="gx-section" id="mehndi">
+        <div class="gx-section-header">
+            <span>Sculpted Beauty</span>
+            <h2 style="position: relative;">Hairstyles</h2>
+        </div>
+        <div class="gx-grid">
+            <div class="gx-card"><img src="imgs glowz/mhn4.jpg" alt="Hair"><div class="gx-overlay"><p>Royal Updo</p></div></div>
+            <div class="gx-card"><img src="imgs glowz/mhn3.jpg" alt="Hair"><div class="gx-overlay"><p>Gold Waves</p></div></div>
+            <div class="gx-card"><img src="imgs glowz/mhn2.jpg" alt="Hair"><div class="gx-overlay"><p>Elite Braid</p></div></div>
+            <div class="gx-card"><img src="imgs glowz/mhn3.jpg" alt="Hair"><div class="gx-overlay"><p>Bridal Crown</p></div></div>
+        </div>
+    </section>
+  <footer class="glowx-footer">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-col brand-section">
+                    <div class="footer-logo">
+                        <img src="1000052690.png" alt="GlowX Salon">
+                    </div>
+                    <p class="brand-desc">
+                        Professional beauty studio dedicated to luxury care. Transform your look with our expert stylists and modern AI solutions.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="#">Hero Experience</a></li>
+                        <li><a href="#">AI Chatbot</a></li>
+                        <li><a href="#">Book Appointment</a></li>
+                        <li><a href="#">Common FAQ's</a></li>
+                        <li><a href="#">Client Feedback</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="#">The Studio</a></li>
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="#">Thank You Page</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p class="newsletter-text">GET EXCLUSIVE BEAUTY UPDATES</p>
+                    <div class="input-group">
+                        <input type="email" placeholder="EMAIL ADDRESS">
+                        <button>JOIN</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 GLOWX SALON & STUDIO</p>
+                <p>Designed for Perfection</p>
+            </div>
+        </div>
+    </footer>
+<!-- ................footerend................. -->
+
+<script src="index1.js"></script>
     <script>
+             // --- LOADER JAVASCRIPT ---
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.body.classList.add('loaded');
+        },1000); // 4 Seconds Loading Time
+    });
         function scrollToSection(sectionId) {
             const section = document.getElementById(sectionId);
             if (section) {

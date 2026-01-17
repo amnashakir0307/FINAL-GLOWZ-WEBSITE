@@ -7,7 +7,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
     
     <style>
-        /* CSS Variables - Local to this page */
         .gx-faq-wrapper {
             --gx-gold: #c5a059;
             --gx-bg: #121212;
@@ -19,94 +18,100 @@
             color: var(--gx-text);
             font-family: 'Poppins', sans-serif;
             min-height: 100vh;
-            padding: 60px 20px;
+            padding: 80px 20px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .gx-faq-container {
-            max-width: 800px;
+            max-width: 750px;
             width: 100%;
+        }
+
+        .gx-faq-header {
             text-align: center;
+            margin-bottom: 50px;
         }
 
         .gx-faq-title {
             font-family: 'Playfair Display', serif;
-            font-size: 42px;
+            font-size: clamp(32px, 5vw, 48px);
             color: var(--gx-gold);
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
         }
 
         .gx-faq-subtitle {
             color: var(--gx-muted);
-            margin-bottom: 50px;
             font-weight: 300;
+            letter-spacing: 1px;
         }
 
-        /* Unique Class for FAQ Items */
         .gx-accordion-item {
             background: var(--gx-card);
-            border-radius: 12px;
-            margin-bottom: 15px;
-            border: 1px solid rgba(197, 160, 89, 0.1);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(197, 160, 89, 0.15);
             overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .gx-accordion-item:hover {
-            border-color: var(--gx-gold);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .gx-accordion-header {
             width: 100%;
             border: none;
             background: transparent;
-            padding: 22px 30px;
+            padding: 25px 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
             color: var(--gx-text);
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 500;
             text-align: left;
+            transition: 0.3s;
         }
 
         .gx-accordion-icon {
             color: var(--gx-gold);
-            font-size: 22px;
-            transition: transform 0.3s ease;
+            font-size: 24px;
+            font-weight: 300;
+            transition: transform 0.4s ease;
+            display: inline-block;
+            width: 25px;
+            text-align: center;
         }
 
         .gx-accordion-content {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            background: rgba(197, 160, 89, 0.02);
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .gx-accordion-text {
-            padding: 0 30px 25px 30px;
+            padding: 0 30px 30px 30px;
             color: var(--gx-muted);
-            font-size: 14px;
-            line-height: 1.6;
+            font-size: 15px;
+            line-height: 1.8;
+            border-top: 1px solid rgba(197, 160, 89, 0.05);
+            padding-top: 20px;
         }
 
-        /* Active State Classes */
+        /* Active Styles */
         .gx-accordion-item.is-active {
             border-color: var(--gx-gold);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            background: #1e1e1e;
         }
 
         .gx-accordion-item.is-active .gx-accordion-header {
             color: var(--gx-gold);
         }
 
-        .gx-accordion-item.is-active .gx-accordion-content {
-            max-height: 200px; /* Expands smoothly */
+        .gx-accordion-item.is-active .gx-accordion-icon {
+            transform: rotate(45deg); /* Optional: turns + into x */
         }
     </style>
 </head>
@@ -114,41 +119,43 @@
 
     <div class="gx-faq-wrapper">
         <div class="gx-faq-container">
-            <h1 class="gx-faq-title">Have Questions?</h1>
-            <p class="gx-faq-subtitle">Premium answers for your premium beauty experience.</p>
+            <div class="gx-faq-header">
+                <h1 class="gx-faq-title">Concierge & FAQ</h1>
+                <p class="gx-faq-subtitle">Everything you need to know about the GlowX experience.</p>
+            </div>
 
             <div class="gx-accordion-item">
                 <button class="gx-accordion-header">
-                    What services does GlowX offer? 
+                    What defines the GlowX signature service?
                     <span class="gx-accordion-icon">+</span>
                 </button>
                 <div class="gx-accordion-content">
                     <p class="gx-accordion-text">
-                        We provide expert hair styling, professional nail art, advanced skin treatments, and premium makeup services.
+                        Our signature service combines world-class organic products with advanced aesthetic techniques, ensuring each client leaves with a personalized glow that lasts.
                     </p>
                 </div>
             </div>
 
             <div class="gx-accordion-item">
                 <button class="gx-accordion-header">
-                    Do I need to book an appointment? 
+                    How do I manage my bookings?
                     <span class="gx-accordion-icon">+</span>
                 </button>
                 <div class="gx-accordion-content">
                     <p class="gx-accordion-text">
-                        Yes, to ensure you get the full GlowX luxury experience, we recommend booking via your dashboard.
+                        Once you login to your GlowX account, you can view, reschedule, or cancel your appointments directly from your private dashboard.
                     </p>
                 </div>
             </div>
 
             <div class="gx-accordion-item">
                 <button class="gx-accordion-header">
-                    How long do results last? 
+                    Are the products used skin-sensitive?
                     <span class="gx-accordion-icon">+</span>
                 </button>
                 <div class="gx-accordion-content">
                     <p class="gx-accordion-text">
-                        Depending on the service, results typically last 3-5 weeks with proper care.
+                        Absolutely. We prioritize hypoallergenic and dermatologically tested products. Please inform your specialist of any specific allergies during your consultation.
                     </p>
                 </div>
             </div>
@@ -159,21 +166,25 @@
     <script>
         document.querySelectorAll(".gx-accordion-header").forEach(button => {
             button.addEventListener("click", () => {
-                const item = button.parentElement;
-                const icon = button.querySelector(".gx-accordion-icon");
-
-                // Toggle logic
-                const isActive = item.classList.contains("is-active");
+                const currentItem = button.parentElement;
+                const content = currentItem.querySelector(".gx-accordion-content");
+                const isActive = currentItem.classList.contains("is-active");
 
                 // Close all other items
-                document.querySelectorAll(".gx-accordion-item").forEach(el => {
-                    el.classList.remove("is-active");
-                    el.querySelector(".gx-accordion-icon").textContent = "+";
+                document.querySelectorAll(".gx-accordion-item").forEach(item => {
+                    item.classList.remove("is-active");
+                    item.querySelector(".gx-accordion-content").style.maxHeight = null;
+                    item.querySelector(".gx-accordion-icon").textContent = "+";
+                    item.querySelector(".gx-accordion-icon").style.transform = "rotate(0deg)";
                 });
 
+                // Toggle current item
                 if (!isActive) {
-                    item.classList.add("is-active");
-                    icon.textContent = "−";
+                    currentItem.classList.add("is-active");
+                    // Dynamic height calculation
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    button.querySelector(".gx-accordion-icon").textContent = "+";
+                    button.querySelector(".gx-accordion-icon").style.transform = "rotate(45deg)";
                 }
             });
         });

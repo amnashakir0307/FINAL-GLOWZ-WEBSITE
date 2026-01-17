@@ -11,6 +11,67 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
+         /* --- LOADER CSS START --- */
+        #loader-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: transform 1s cubic-bezier(1, 0, 0, 1);
+        }
+
+        .salon-logo-loader {
+            width: 120px;
+            filter: brightness(0) invert(1);
+            animation: fadeInOut 2s infinite ease-in-out;
+            margin-bottom: 30px;
+        }
+
+        .loader-bar {
+            width: 200px; height: 1px;
+            background: rgba(197, 160, 89, 0.2);
+            position: relative; overflow: hidden;
+        }
+
+        .loader-bar::after {
+            content: '';
+            position: absolute; left: -100%;
+            width: 100%; height: 100%;
+            background: #c5a059;
+            animation: loading 2s infinite;
+        }
+
+        .welcome-text {
+            margin-top: 20px;
+            color: #c5a059;
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            50% { left: 0; }
+            100% { left: 100%; }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Jab 'loaded' class add hogi toh loader upar chala jayega */
+        body.loaded #loader-screen {
+            transform: translateY(-100%);
+        }
+        /* --- LOADER CSS END --- */
+
         /* RESET & BASE */
         * { margin:0; padding:0; box-sizing:border-box; }
         body {
@@ -123,7 +184,13 @@
     </style>
 </head>
 <body>
-
+<div id="loader-screen">
+    <!-- <div class="logo-container">
+        <img src="imgs glowz/LuZkud.jpg" alt="GLOWX" class="salon-logo-loader">
+    </div> -->
+    <div class="loader-bar"></div>
+    <div class="welcome-text">Glowx Salon</div>
+</div>
 <div class="container">
     <div class="left-img"></div>
     <div class="right-form">
@@ -150,6 +217,12 @@
 </div>
 
 <script>
+        // --- LOADER JAVASCRIPT ---
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.body.classList.add('loaded');
+        },3000); // 4 Seconds Loading Time
+    });
     const { createClient } = supabase;
     const supabaseUrl = 'https://gshfphlirunwzghugpyh.supabase.co';
     const supabaseKey = 'sb_publishable_JJUoQ771Sy0KJgdUOnFD_g_VIkpeB5X';
@@ -168,7 +241,7 @@
             color: '#fff',
             confirmButtonColor: '#c5a059'
         }).then(() => {
-            window.location.href = "dashboard.html"; 
+            window.location.href = "index1.html"; 
         });
     };
 
@@ -210,6 +283,7 @@
         } catch (err) {
             showError(err.message);
         }
+        window.location.href="index1.html";
     });
 </script>
 </body>

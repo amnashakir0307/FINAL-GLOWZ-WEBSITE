@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Services | GlowX Luxe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+          /* ===== BLACK & GOLD LUXURY THEME ===== */
+        :root {
+            --gx-black: #000000;         /* Pure Black */
+            --gx-dark-accent:#000000 ;   /* Soft Black for contrast */
+            --gx-gold: #c59d5f;          /* Metallic Gold */
+            --gx-gold-bright: #ffd700;   /* Bright Shine Gold */
+            --gx-white: #ffffff;
+        }
+ /* --- LOADER CSS START --- */
+        #loader-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: transform 1s cubic-bezier(1, 0, 0, 1);
+        }
+
+        .salon-logo-loader {
+            width: 120px;
+            filter: brightness(0) invert(1);
+            animation: fadeInOut 2s infinite ease-in-out;
+            margin-bottom: 30px;
+        }
+
+        .loader-bar {
+            width: 200px; height: 1px;
+            background: rgba(197, 160, 89, 0.2);
+            position: relative; overflow: hidden;
+        }
+
+        .loader-bar::after {
+            content: '';
+            position: absolute; left: -100%;
+            width: 100%; height: 100%;
+            background: #c5a059;
+            animation: loading 2s infinite;
+        }
+
+        .welcome-text {
+            margin-top: 20px;
+            color: #c5a059;
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            50% { left: 0; }
+            100% { left: 100%; }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Jab 'loaded' class add hogi toh loader upar chala jayega */
+        body.loaded #loader-screen {
+            transform: translateY(-100%);
+        }
+        /* --- LOADER CSS END --- */
+        /* --- 1. CORE SETTINGS --- */
+        :root {
+            --gx-black: #050505;
+            --gx-gold: #d4af37; 
+            --gx-gold-light: #f1d592;
+            --gx-white: #ffffff;
+            --gx-glass: rgba(255, 255, 255, 0.03);
+            --gx-border: rgba(212, 175, 55, 0.2);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--gx-black);
+            color: var(--gx-white);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- 2. HEADER SECTION --- */
+        .hero-header {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), var(--gx-black)), 
+                        url('imgs glowz/faqimg.jpg'); 
+            background-size: cover;
+            background-position: center top; /* Top position set ki hai taake face dikhe */
+            background-attachment: fixed;
+        }
+
+        .hero-header span {
+            font-size: 12px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gx-gold);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .hero-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(35px, 8vw, 65px);
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            color: var(--gx-white);
+        }
+
+        .divider-line {
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, var(--gx-gold), transparent);
+            margin-top: 30px;
+        }
+
+        /* --- 3. SERVICES GRID --- */
+        .main-wrapper {
+            max-width: 1300px;
+            margin: -80px auto 80px;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .service-card {
+            background: var(--gx-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--gx-border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--gx-gold);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 350px; /* Thodi height badha di hai images ki */
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top; /* Face hamesha dikhega */
+            transition: transform 1.2s ease;
+            filter: grayscale(20%) brightness(0.8);
+        }
+
+        .service-card:hover .img-container img {
+            transform: scale(1.1);
+            filter: grayscale(0%) brightness(1);
+        }
+
+        /* --- 4. LIGHTBOX (Pop-up) STYLE --- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(15px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active { display: flex; }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border: 2px solid var(--gx-gold);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+            transform: scale(0.8);
+            transition: 0.3s ease-in-out;
+        }
+
+        .lightbox.active img { transform: scale(1); }
+
+        .close-lightbox {
+            position: absolute;
+            top: 30px; right: 40px;
+            color: var(--gx-gold);
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* --- 5. REST OF THE UI --- */
+        .content-box { padding: 30px 20px; text-align: center; flex-grow: 1; }
+        .category-label { font-size: 10px; letter-spacing: 3px; color: var(--gx-gold); text-transform: uppercase; margin-bottom: 12px; display: block; }
+        .content-box h2 { font-family: 'Cinzel', serif; font-size: 22px; margin-bottom: 15px; letter-spacing: 2px; }
+        .content-box p { font-size: 13px; color: #999; line-height: 1.7; margin-bottom: 25px; font-weight: 300; }
+        .gallery-btn { display: inline-block; padding: 12px 28px; border: 1px solid var(--gx-gold); color: var(--gx-gold); text-decoration: none; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; transition: var(--transition); }
+        .gallery-btn:hover { background: var(--gx-gold); color: var(--gx-black); font-weight: 600; }
+
+        .booking-footer { padding: 120px 20px; text-align: center; background: #0a0a0a; border-top: 1px solid var(--gx-border); }
+        .booking-footer h2 { font-family: 'Cinzel', serif; font-size: clamp(28px, 5vw, 45px); margin-bottom: 15px; color: var(--gx-gold-light); }
+        .cta-button { position: relative; padding: 18px 50px; font-family: 'Cinzel', serif; font-size: 16px; color: var(--gx-white); text-decoration: none; border: 1px solid var(--gx-gold); text-transform: uppercase; letter-spacing: 4px; transition: 0.5s; overflow: hidden; display: inline-block; }
+        .cta-button:hover { color: var(--gx-black); background: var(--gx-gold); box-shadow: 0 0 40px rgba(212, 175, 55, 0.4); }
+
+        @media (max-width: 768px) {
+            .hero-header { height: 50vh; }
+            .main-wrapper { margin-top: 30px; }
+            .content-box h2 { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div id="loader-screen">
+    <!-- <div class="logo-container">
+        <img src="imgs glowz/LuZkud.jpg" alt="GLOWX" class="salon-logo-loader">
+    </div> -->
+    <div class="loader-bar"></div>
+    <div class="welcome-text">Glowx Salon</div>
+</div>
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="Zoomed Image">
+    </div>
+
+    <header class="hero-header">
+        <span>GlowX Luxury Experience</span>
+        <h1>Service Menu</h1>
+        <div class="divider-line"></div>
+    </header>
+
+    <main class="main-wrapper">
+     
+
+        <div class="service-card">
+            <div class="img-container" onclick="openLightbox(this)">
+                <img src="imgs glowz/prty4.jpg" alt="Party">
+            </div>
+            <div class="content-box">
+                <span class="category-label">Makeup Artistry</span>
+                <h2>Red Carpet Party</h2>
+                <p>Bold eyes and sculpted face for high-end events.</p>
+                <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <div class="img-container" onclick="openLightbox(this)">
+                <img src="imgs glowz/walima2.jpg" alt="Hair Styling">
+            </div>
+            <div class="content-box">
+                <span class="category-label">Styling</span>
+                <h2>Hair Sculpting</h2>
+                <p>Architectural updos and Hollywood waves crafted by experts.</p>
+                <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
+            </div>
+        </div>
+   <div class="service-card">
+            <div class="img-container" onclick="openLightbox(this)">
+                <img src="imgs glowz/barat2.jpg" alt="Royal Bridal">
+            </div>
+            <div class="content-box">
+                <span class="category-label">Makeup Artistry</span>
+                <h2>Royal Bridal</h2>
+                <p>Exclusive 24K gold finish makeup for the most special day of your life.</p>
+                <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <div class="img-container" onclick="openLightbox(this)">
+                <img src="imgs glowz/walima.jpg" alt="Walima Glow">
+            </div>
+            <div class="content-box">
+                <span class="category-label">Makeup Artistry</span>
+                <h2>Walima Glow</h2>
+                <p>Ethereal and soft glam looks designed for reception elegance.</p>
+                <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <div class="img-container" onclick="openLightbox(this)">
+                <img src="imgs glowz/engment.jpg" alt="Engagement">
+            </div>
+            <div class="content-box">
+                <span class="category-label">Makeup Artistry</span>
+                <h2>Signature Engagement</h2>
+                <p>Radiant and fresh makeup to celebrate your first step to forever.</p>
+                <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
+            </div>
+        </div>
+        <div class="service-card">
+            <div class="img-container" onclick="openLightbox(this)">
+                <img src="imgs glowz/barat.jpg" alt="Skin Care">
+            </div>
+            <div class="content-box">
+                <span class="category-label">Radiance</span>
+                <h2>Skin Rituals</h2>
+                <p>Bespoke facial treatments for that natural salon glow.</p>
+                <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="booking-footer">
+        <h2>Refine Your Beauty</h2>
+        <p>Book an appointment with our elite stylists today.</p>
+        <a href="Booking-now(services).html" class="cta-button" style="margin-top: 35px;">Book Your Slot Now</a>
+    </footer>
+
+    <script>
+             // --- LOADER JAVASCRIPT ---
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.body.classList.add('loaded');
+        },3000); // 4 Seconds Loading Time
+    });
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.close-lightbox');
+
+        // Function to open Lightbox
+        function openLightbox(container) {
+            const imgSrc = container.querySelector('img').src;
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Scroll disable
+        }
+
+        // Close when clicking X
+        closeBtn.onclick = () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Scroll enable
+        };
+
+        // Close when clicking outside the image
+        lightbox.onclick = (e) => {
+            if (e.target !== lightboxImg) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        };
+    </script>
+
+</body>
+</html>

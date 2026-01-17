@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowX | Premium Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gx-gold: #c5a059;
+            --gx-black: #050505;
+            --gx-dark: #121212;
+            --gx-white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--gx-black);
+            font-family: 'Poppins', sans-serif;
+            color: var(--gx-white);
+            overflow-x: hidden;
+        }
+
+        /* 1. LUXURY NAVBAR */
+        .gx-nav {
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .gx-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            letter-spacing: 5px;
+            color: var(--gx-gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .gx-nav-links a {
+            color: var(--gx-white);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .gx-nav-links a:hover { color: var(--gx-gold); }
+
+        /* 2. CREATIVE HERO SECTION */
+        .gx-hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            overflow: hidden;
+        }
+
+        /* Layout Grid */
+        .gx-hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Text Content */
+        .gx-hero-content h4 {
+            color: var(--gx-gold);
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .gx-hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(40px, 6vw, 80px);
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .gx-hero-content h1 span { color: var(--gx-gold); }
+
+        .gx-hero-content p {
+            color: #888;
+            max-width: 450px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        /* Visuals (Reference Inspired Stack) */
+        .gx-hero-visuals {
+            position: relative;
+            height: 550px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Center Main Frame */
+        .gx-main-frame {
+            width: 320px;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            z-index: 5;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+            transform: scale(1.1);
+        }
+
+        .gx-main-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Floating Cards (As per your Screenshot) */
+        .gx-float-card {
+            position: absolute;
+            width: 160px;
+            height: 220px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--gx-gold);
+            z-index: 4;
+            transition: 0.6s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+            filter: brightness(0.5);
+        }
+
+        .card-top-right {
+            top: 20px; right: 20px;
+            transform: rotate(10deg);
+        }
+
+        .card-bottom-left {
+            bottom: 20px; left: 20px;
+            transform: rotate(-10deg);
+        }
+
+        /* Hover Interaction */
+        .gx-hero-visuals:hover .gx-float-card {
+            filter: brightness(1);
+            z-index: 6;
+        }
+        .gx-hero-visuals:hover .card-top-right { transform: translate(30px, -30px) rotate(0deg); }
+        .gx-hero-visuals:hover .card-bottom-left { transform: translate(-30px, 30px) rotate(0deg); }
+
+        /* Buttons */
+        .gx-btn {
+            display: inline-block;
+            padding: 18px 40px;
+            background: var(--gx-gold);
+            color: #000;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 12px;
+            transition: 0.4s;
+            border-radius: 2px;
+        }
+        .gx-btn:hover { background: #fff; transform: translateY(-5px); }
+
+        /* Mobile View */
+        @media (max-width: 992px) {
+            .gx-hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .gx-hero-content p { margin: 0 auto 30px; }
+            .gx-hero-visuals { height: 400px; }
+            .gx-main-frame { width: 240px; height: 320px; }
+            .gx-float-card { width: 110px; height: 160px; }
+            .gx-nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="gx-nav">
+        <a href="#" class="gx-logo">GLOWX</a>
+        <div class="gx-nav-links">
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="#services">Services</a>
+            <a href="#booking" style="color: var(--gx-gold);">Book Now</a>
+        </div>
+    </nav>
+
+    <section class="gx-hero">
+        <div class="gx-hero-grid">
+            
+            <div class="gx-hero-content">
+                <h4>Beyond Beauty</h4>
+                <h1>Define Your <span>Glow</span> With Style</h1>
+                <p>Pakistan's premier luxury salon. From bridal dreams to daily elegance, we craft looks that turn heads.</p>
+                <a href="#booking" class="gx-btn">Make Appointment</a>
+            </div>
+
+            <div class="gx-hero-visuals">
+                <div class="gx-float-card card-top-right">
+                    <img src="imgs glowz/eng3.jpg" alt="Style 1">
+                </div>
+
+                <div class="gx-main-frame">
+                    <img src="imgs glowz/barat1.jpg" alt="Main Bridal">
+                </div>
+
+                <div class="gx-float-card card-bottom-left">
+                    <img src="imgs glowz/walima.jpg" alt="Style 2">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>

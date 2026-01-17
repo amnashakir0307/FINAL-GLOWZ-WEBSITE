@@ -1,0 +1,233 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root {
+        --gx-gold: #c5a059;
+        --gx-black: #050505;
+        --gx-accent: rgba(197, 160, 89, 0.15);
+    }
+
+    /* Section Main Style */
+    .gx-premium-feedback {
+        background-color: var(--gx-black);
+        padding: 120px 5%;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Abstract Glows behind the UI */
+    .gx-glow-blob {
+        position: absolute;
+        width: 500px; height: 500px;
+        background: radial-gradient(circle, var(--gx-accent) 0%, transparent 70%);
+        filter: blur(80px);
+        z-index: 1;
+        pointer-events: none;
+    }
+    .blob-right { top: -10%; right: -5%; }
+
+    .gx-feedback-main-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Landscape Split */
+        gap: 0;
+        max-width: 1200px;
+        width: 100%;
+        background: #0a0a0a;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        overflow: hidden;
+        z-index: 2;
+        box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+    }
+
+    /* Left Side: Editorial Image/Text */
+    .gx-feedback-branding {
+        padding: 60px;
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('imgs glowz/barat1.jpg');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .gx-branding-top span {
+        color: var(--gx-gold);
+        letter-spacing: 5px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .gx-branding-top h2 {
+        font-family: 'Cinzel', serif;
+        font-size: 48px;
+        margin-top: 15px;
+        line-height: 1.1;
+    }
+
+    /* Right Side: Glass Form */
+    .gx-feedback-form-box {
+        padding: 60px;
+        background: rgba(10, 10, 10, 0.8);
+        backdrop-filter: blur(20px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    /* Emotion Rating (Creative UI) */
+    .gx-rating-label {
+        color: #555;
+        font-size: 10px;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .gx-emotions-container {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 40px;
+    }
+
+    .gx-emotions-container i {
+        font-size: 28px;
+        color: #222;
+        cursor: pointer;
+        transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .gx-emotions-container i:hover, .gx-emotions-container i.active {
+        color: var(--gx-gold);
+        transform: scale(1.4);
+        filter: drop-shadow(0 0 10px var(--gx-gold));
+    }
+
+    /* Interactive Inputs */
+    .gx-input-group {
+        position: relative;
+        margin-bottom: 30px;
+    }
+
+    .gx-input-group input, .gx-input-group textarea {
+        width: 100%;
+        padding: 12px 0;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-family: 'Outfit', sans-serif;
+        outline: none;
+    }
+
+    .gx-input-group label {
+        position: absolute;
+        left: 0; top: 12px;
+        color: #444;
+        transition: 0.4s;
+        pointer-events: none;
+        font-size: 13px;
+    }
+
+    .gx-input-group input:focus ~ label, .gx-input-group input:valid ~ label {
+        top: -15px;
+        color: var(--gx-gold);
+        font-size: 11px;
+    }
+
+    /* Submit Button (Glow Effect) */
+    .gx-submit-btn {
+        width: 100%;
+        padding: 18px;
+        background: var(--gx-gold);
+        color: #000;
+        border: none;
+        font-weight: 700;
+        letter-spacing: 2px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: 0.4s;
+    }
+
+    .gx-submit-btn:hover {
+        background: #fff;
+        box-shadow: 0 0 30px rgba(197, 160, 89, 0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .gx-feedback-main-wrapper { grid-template-columns: 1fr; border-radius: 0; }
+        .gx-feedback-branding { height: 300px; padding: 30px; }
+        .gx-feedback-form-box { padding: 40px 20px; }
+    }
+</style>
+
+<section class="gx-premium-feedback">
+    <div class="gx-glow-blob blob-right"></div>
+
+    <div class="gx-feedback-main-wrapper">
+        
+        <div class="gx-feedback-branding">
+            <div class="gx-branding-top">
+                <span>Refine the Art</span>
+                <h2>YOUR <br>INSIGHTS.</h2>
+            </div>
+            <p style="font-size: 13px; color: rgba(255,255,255,0.6);">Excellence is a continuous journey. <br>We listen to your story.</p>
+        </div>
+
+        <div class="gx-feedback-form-box">
+            <div id="gx-form-wrap">
+                <p class="gx-rating-label">HOW WAS YOUR GLOW?</p>
+                <div class="gx-emotions-container">
+                    <i class="far fa-angry" onclick="toggleActive(this)"></i>
+                    <i class="far fa-frown" onclick="toggleActive(this)"></i>
+                    <i class="far fa-meh" onclick="toggleActive(this)"></i>
+                    <i class="far fa-smile" onclick="toggleActive(this)"></i>
+                    <i class="far fa-heart" onclick="toggleActive(this)"></i>
+                </div>
+
+                <form onsubmit="submitFeedback(event)">
+                    <div class="gx-input-group">
+                        <input type="text" required>
+                        <label>Your Full Name</label>
+                    </div>
+                    <div class="gx-input-group">
+                        <textarea rows="3" required></textarea>
+                        <label>Tell us about your visit...</label>
+                    </div>
+                    <button type="submit" class="gx-submit-btn">SUBMIT FEEDBACK</button>
+                </form>
+            </div>
+
+            <div id="gx-success-msg" style="display: none; text-align: center; animation: fadeIn 0.8s ease;">
+                <i class="fas fa-check-circle" style="font-size: 40px; color: var(--gx-gold); margin-bottom: 20px;"></i>
+                <h3 style="font-family: 'Cinzel', serif;">STAY RADIANT.</h3>
+                <p style="color: #666; font-size: 14px; margin-top: 10px;">Your feedback has been received.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    function toggleActive(el) {
+        document.querySelectorAll('.gx-emotions-container i').forEach(item => {
+            item.classList.remove('active', 'fas');
+            item.classList.add('far');
+        });
+        el.classList.add('active', 'fas');
+        el.classList.remove('far');
+    }
+
+    function submitFeedback(e) {
+        e.preventDefault();
+        document.getElementById('gx-form-wrap').style.opacity = '0';
+        setTimeout(() => {
+            document.getElementById('gx-form-wrap').style.display = 'none';
+            document.getElementById('gx-success-msg').style.display = 'block';
+        }, 400);
+    }
+</script>

@@ -198,11 +198,12 @@
             <option value="">Select city first...</option>
         </select>
 
-        <button class="gx-continue-btn" onclick="finishSelection()">Explore Services</button>
+        <button class="gx-continue-btn" onclick="window.location.href'">Explore Services</button>
     </div>
 </div>
 
 <script>
+
     let currentCity = "";
 
     const data = {
@@ -237,21 +238,35 @@
         const area = document.getElementById('gxAreaSelect').value;
 
         if(!currentCity || !area) {
-            alert("Please select both city and area.");
+            // SweetAlert use kar sakte hain for better look
+            Swal.fire({
+                icon: 'warning',
+                title: 'Selection Required',
+                text: 'Please choose your city and nearest branch.',
+                confirmButtonColor: '#c5a059'
+            });
             return;
         }
 
-        // Save selection for future use (Dashboard/Booking)
+        // Save selection
         localStorage.setItem('glowx_selected_city', currentCity);
         localStorage.setItem('glowx_selected_area', area);
 
-        // Hide Popup & proceed
-        document.getElementById('branchPopup').style.animation = "gxFadeUp 0.4s reverse";
+        // Success Alert
+        Swal.fire({
+            icon: 'success',
+            title: 'Welcome to GlowX!',
+            text: `Navigating to our ${area} branch...`,
+            showConfirmButton: false,
+            timer: 1500
+        });
+
+        // Redirect after animation
         setTimeout(() => {
-            document.getElementById('branchPopup').style.display = "none";
-            // window.location.href = "services.html"; // Redirect example
-        }, 400);
+            window.location.href = "index.html"; // Aapne main page ka jo bhi naam rakha hai
+        }, 1600);
     }
+
 </script>
 
 </body>
