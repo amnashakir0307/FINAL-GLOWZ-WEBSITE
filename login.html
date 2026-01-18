@@ -256,6 +256,7 @@
             confirmButtonColor: '#c5a059'
         });
     };
+// Example code for your Login Page
 
     loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -283,6 +284,8 @@
         } catch (err) {
             showError(err.message);
         }
+        let userDetails = { name: "Ahmed", isLoggedIn: true };
+localStorage.setItem('userAccount', JSON.stringify(userDetails));
         window.location.href="index1.html";
     });
 </script>

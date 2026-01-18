@@ -270,92 +270,168 @@ function replyMsg(btn) {
 
 
 
-// ,,,,,,,,,,,,,,,,,,,,,,boookng now page 
-// Supabase Configuration
+// ,,,,,,,,,,,,,,,,,,,,,,boookng 
+// --- 1. CONFIGURATION ---
 const SUPA_URL = 'https://gshfphlirunwzghugpyh.supabase.co'; 
-const SUPA_KEY = 'YOUR_ACTUAL_PUBLIC_ANON_KEY'; // Apni key yahan paste karein
-const _client = supabase.createClient(SUPA_URL, SUPA_KEY);
+const SUPA_KEY = 'sb_publishable_JJUoQ771Sy0KJgdUOnFD_g_VIkpeB5X'; 
 
-// Time Selection Logic
-const chips = document.querySelectorAll('.gx-time-chip');
-const timeInput = document.getElementById('selectedTime');
+let _client;
+if (typeof supabase !== 'undefined') {
+    _client = supabase.createClient(SUPA_URL, SUPA_KEY);
+} else {
+    console.error("Supabase library not found. Please add the CDN script in HTML head.");
+}
 
-chips.forEach(chip => {
-    chip.addEventListener('click', () => {
-        chips.forEach(c => c.classList.remove('is-active'));
-        chip.classList.add('is-active');
-        timeInput.value = chip.innerText;
-    });
-});
+// --- 2. INITIALIZATION ON DOM LOAD ---
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // --- TIME SLOTS LOGIC (CLICK FIX) ---
+    const chips = document.querySelectorAll('.gx-time-chip');
+    const timeInput = document.getElementById('selectedTime');
 
-// Form Submission
-const form = document.getElementById('reservationForm');
-const btn = document.getElementById('submitBtn');
+    chips.forEach(chip => {
+        // Force pointer events taake click lazmi kaam kare
+        chip.style.cursor = 'pointer';
+        chip.style.pointerEvents = 'auto';
 
-form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    if(!timeInput.value) {
-        Swal.fire({ 
-            title: 'Select Time', 
-            text: 'Please pick a luxury time slot.', 
-            icon: 'warning', 
-            background: '#111', 
-            color: '#fff', 
-            confirmButtonColor: '#b8926a' 
-        });
-        return;
-    }
-
-    const bookingData = {
-        customer_name: document.getElementById('custName').value,
-        phone: document.getElementById('custPhone').value,
-        service_name: document.getElementById('custService').value,
-        booking_date: document.getElementById('bookingDate').value,
-        booking_time: timeInput.value,
-        status: 'Pending'
-    };
-
-    btn.innerText = "Processing...";
-    btn.disabled = true;
-
-    try {
-        const { data, error } = await _client
-            .from('bookings')
-            .insert([bookingData]);
-
-        if (error) throw error;
-
-        Swal.fire({
-            title: 'Reservation Confirmed',
-            text: 'Your luxury session has been scheduled.',
-            icon: 'success',
-            background: '#111',
-            color: '#fff',
-            confirmButtonColor: '#b8926a'
-        }).then(() => {
-            form.reset();
+        chip.addEventListener('click', function() {
+            // Purana selection khatam karein
             chips.forEach(c => c.classList.remove('is-active'));
-            timeInput.value = "";
+            
+            // Current chip ko highlight karein
+            this.classList.add('is-active');
+            
+            // Hidden input mein time save karein
+            timeInput.value = this.innerText;
+            console.log("Time Selected:", timeInput.value);
         });
+    });
 
-    } catch (err) {
-        Swal.fire({ 
-            title: 'Error', 
-            text: 'Connection failed. Please check your Supabase keys.', 
-            icon: 'error', 
-            background: '#111', 
-            color: '#fff' 
+    // --- FORM SUBMISSION ---
+    const form = document.getElementById('reservationForm');
+    const btn = document.getElementById('submitBtn');
+
+    if (form) {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Check if time is selected
+            if (!timeInput.value) {
+                Swal.fire({ 
+                    title: 'Select Time', 
+                    text: 'Please pick a luxury time slot.', 
+                    icon: 'warning', 
+                    background: '#111', 
+                    color: '#fff', 
+                    confirmButtonColor: '#b8926a' 
+                });
+                return;
+            }
+
+            const bookingData = {
+                customer_name: document.getElementById('custName').value,
+                phone: document.getElementById('custPhone').value,
+                service_name: document.getElementById('custService').value,
+                booking_date: document.getElementById('bookingDate').value,
+                booking_time: timeInput.value,
+                status: 'Pending'
+            };
+
+            // UI Feedback
+            btn.innerText = "Processing...";
+            btn.disabled = true;
+
+            try {
+                if (!_client) throw new Error("Supabase connection failed.");
+
+                const { data, error } = await _client
+                    .from('bookings')
+                    .insert([bookingData]);
+
+                if (error) throw error;
+
+                // Success Message
+                Swal.fire({
+                    title: 'Reservation Confirmed',
+                    text: 'Your luxury session has been scheduled.',
+                    icon: 'success',
+                    background: '#111',
+                    color: '#fff',
+                    confirmButtonColor: '#b8926a'
+                }).then(() => {
+                    form.reset();
+                    chips.forEach(c => c.classList.remove('is-active'));
+                    timeInput.value = "";
+                });
+
+            } catch (err) {
+                Swal.fire({ 
+                    title: 'Error', 
+                    text: 'Connection failed. Check your internet or Supabase table.', 
+                    icon: 'error', 
+                    background: '#111', 
+                    color: '#fff' 
+                });
+                console.error("Supabase Error:", err.message);
+            } finally {
+                btn.innerText = "Confirm Reservation";
+                btn.disabled = false;
+            }
         });
-        console.error(err);
-    } finally {
-        btn.innerText = "Confirm Reservation";
-        btn.disabled = false;
+    }
+
+    // --- DATE RESTRICTION (NO PAST DATES) ---
+    const dateInput = document.getElementById('bookingDate');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
     }
 });
-
-// Date Restriction: No Past Dates
-const today = new Date().toISOString().split('T')[0];
-document.getElementById('bookingDate').setAttribute('min', today);
-
 // end
+
+// hero pagesyat............................
+    // Login aur Logout ko control karne wala function
+    function manageAuth() {
+        const authContainer = document.getElementById('navAuth');
+        const user = JSON.parse(localStorage.getItem('userAccount'));
+
+        if (user && user.isLoggedIn) {
+            // Agar login hai
+            authContainer.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <span class="user-name">Hi, ${user.name}</span>
+                    <button onclick="logoutUser()" class="logout-btn">Logout</button>
+                </div>`;
+        } else {
+            // Agar login NAHI hai to wapis buttons dikhao
+            authContainer.innerHTML = `
+                <a href="sigup.html" class="login-link">SIGNUP</a>
+                <a href="Booking-now(services).html" class="signup-btn">BOOKING NOW</a>`;
+        }
+    }
+
+    function logoutUser() {
+        localStorage.removeItem('userAccount');
+        alert("Aap logout ho chuke hain.");
+        window.location.reload();
+    }
+
+    // Slider chalane wala function
+   
+    let slideIndex = 0;
+function showSlides() {
+    let slides = document.querySelectorAll("#slider img");
+    if (slides.length === 0) return; // Agar image nahi hai to function ruk jaye
+
+    for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) { slideIndex = 1; }    
+    
+    if(slides[slideIndex - 1]) { // Check karein ke element exist karta hai
+        slides[slideIndex - 1].style.display = "block";  
+    }
+    setTimeout(showSlides, 3000); 
+}
+// hero pageend ......................

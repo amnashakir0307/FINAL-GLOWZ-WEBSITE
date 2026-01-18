@@ -48,7 +48,9 @@ signupForm.addEventListener("submit", async (e) => {
                 }
             }
         });
-
+// Example code for your Login Page
+let userDetails = { name: "Ahmed", isLoggedIn: true };
+localStorage.setItem('userAccount', JSON.stringify(userDetails));
         if (authError) throw authError;
 
         // --- 2. 'profiles' table mein data save karna ---

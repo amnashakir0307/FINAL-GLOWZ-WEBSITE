@@ -389,10 +389,24 @@ body {
     text-transform: uppercase;
     margin-bottom: 40px;
     text-align: center;
+    background-color: #121212;
 }
 
 .gx-input-group { position: relative; margin-bottom: 35px; }
+select option{
+    background-color: #121212;
+    color: #c5a059;
+    
+}
+.opt{
+    background-color: #c2b59c ;
+    color:#121212;
+}
+select:focus{
+    outline: none;
+    border-color:#ffffff;
 
+}
 .gx-input-field {
     width: 100%;
     background: transparent !important;
@@ -478,6 +492,15 @@ body {
 .gx-submit-btn:hover:not(:disabled) {
     background: var(--gx-gold);
     color: #000;
+}
+.gx-time-grid {
+    position: relative;
+    z-index: 10; /* Taake clicks hamesha register hon */
+}
+
+.gx-time-chip {
+    user-select: none; /* Text select na ho, sirf click ho */
+    pointer-events: auto !important; /* Click ensure karne ke liye */
 }
 
 @media (max-width: 900px) {
@@ -1130,7 +1153,6 @@ body {
         transition: 0.3s;
         font-size: 14px;
     }
-
     .gx-expert-socials a:hover {
         background: var(--gx-gold);
         color: #000;
@@ -1418,3 +1440,358 @@ body {
         }
     }
     /* endaout us........................ */
+    /* hero page...................... */
+    /* --- CSS VARIABLES (Aapki Theme) --- */
+        :root {
+            --bg-dark: #121212;        /* Black Background */
+            --gold-accent: #c5a059;   /* Luxury Gold */
+            --text-gray: #999999;     /* Muted Text */
+            --pure-white: #ffffff;    /* Headings */
+            --border-color: rgba(197, 160, 89, 0.2);
+            --nav-bg:#121212;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color:#121212 ;
+            color: var(--text-gray);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        header {
+            width: 100%;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: bold;
+            color: var(--gold-accent);
+            text-transform: lowercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--pure-white);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--gold-accent); }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .login-link { 
+            text-decoration: none; 
+            color: var(--pure-white); 
+            font-size: 14px; 
+        }
+        
+        .signup-btn, .logout-btn {
+            padding: 10px 25px;
+            border-radius: 2px; /* Sharp luxury look */
+            text-decoration: none;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .signup-btn { 
+            background: transparent; 
+            border: 1px solid var(--gold-accent); 
+            color: var(--gold-accent); 
+        }
+
+        .signup-btn:hover { 
+            background: var(--gold-accent); 
+            color: var(--bg-dark); 
+        }
+
+        .logout-btn { 
+            background: #8b0000; 
+            color: white; 
+            border: none; 
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            gap: 40px;
+            margin-top: 50px;
+            background-color: #121212;
+        }
+
+        .hero-text {
+            flex: 1.2;
+        }
+
+        .location {
+            font-size: 12px;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 70px;
+            color: var(--pure-white);
+            line-height: 1.1;
+            margin-bottom: 35px;
+        }
+
+        .hero-text h1 span {
+            color: var(--gold-accent);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .book-now {
+            background: var(--gold-accent);
+            color: var(--bg-dark);
+            padding: 18px 40px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .book-now:hover { 
+            background: var(--pure-white);
+            transform: translateY(-3px); 
+        }
+
+        .workflow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: none;
+            border: none;
+            color: var(--pure-white);
+            font-size: 13px;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .play-icon {
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--gold-accent);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold-accent);
+            transition: 0.3s;
+        }
+
+        .workflow:hover .play-icon {
+            background: var(--gold-accent);
+            color: var(--bg-dark);
+        }
+
+        /* Hero Image Area */
+        .hero-img-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Curved Arch Image Shape */
+        .main-img {
+            width: 420px;
+            height: 580px;
+            object-fit: cover;
+            border-radius: 210px 210px 0 0; /* Arch Shape */
+            border: 1px solid var(--border-color);
+            padding: 10px;
+        }
+
+        /* User Name Style */
+        .user-name {
+            color: var(--gold-accent);
+            font-weight: 600;
+            border-right: 1px solid var(--border-color);
+            padding-right: 15px;
+        }
+ .outer-border {
+            padding: 15px;
+            border: 2px solid var(--gold-accent);
+            border-radius: 230px 230px 0 0; /* Arch Shape */
+            position: relative;
+        }
+
+        .slider-wrapper {
+            width: 400px; height: 550px;
+            overflow: hidden;
+            border-radius: 210px 210px 0 0;
+            border: 5px solid var(--bg-dark); /* Gap between borders */
+        }
+
+        .slider-wrapper img {
+            width: 100%; height: 100%; object-fit: cover;
+            display: none; /* JS will handle showing images */
+            animation: fade 1.5s;
+        } /* --- Image Slider with Golden Border --- */
+        .hero-img-container {
+            flex: 1; display: flex; justify-content: center; position: relative;
+        }
+        /* Responsive */
+        @media (max-width: 992px) {
+            nav ul { display: none; }
+            .hero { flex-direction: column; text-align: center; height: auto; padding: 150px 5% 50px; }
+            .hero-text h1 { font-size: 50px; }
+            .hero-btns { justify-content: center; }
+            .main-img { width: 320px; height: 450px; border-radius: 160px 160px 0 0; }
+        }
+        /* heropage end.................... */
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* 1. Mobile Devices (Tablets & Phones) */
+@media screen and (max-width: 992px) {
+    /* Header/Nav */
+    header {
+        padding: 15px 5%;
+    }
+    nav {
+        display: none; /* Mobile menu logic later */
+    }
+    .auth-buttons {
+        gap: 10px;
+    }
+
+    /* Hero Section */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 120px;
+        height: auto;
+    }
+    .hero-text h1 {
+        font-size: 40px;
+    }
+    .hero-img-container {
+        margin-top: 50px;
+    }
+}
+
+/* 2. Tablet View (About & Services) */
+@media screen and (max-width: 768px) {
+    /* About Us */
+    .about-section {
+        padding: 60px 5% !important;
+        gap: 40px !important;
+    }
+    .about-text h2 {
+        font-size: 32px !important;
+    }
+    .about-imgs {
+        transform: scale(0.9);
+    }
+
+    /* Booking Wrapper */
+    .gx-main-container {
+        flex-direction: column;
+        width: 95%;
+    }
+    .gx-side-banner {
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    /* Experts Grid */
+    .gx-experts-grid {
+        grid-template-columns: 1fr;
+        padding: 0 5%;
+    }
+
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    .social-links {
+        justify-content: center;
+    }
+    .input-group {
+        max-width: 100%;
+    }
+}
+
+/* 3. Small Mobile Phones */
+@media screen and (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 32px;
+    }
+    .gx-time-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .gx-lp-title {
+        font-size: 28px !important;
+    }
+    .about-imgs img {
+        width: 100px !important;
+    }
+    .gx-branch-box {
+        width: 90%;
+        padding: 20px;
+    }
+    #chatbot {
+        width: 90%;
+        right: 5%;
+        bottom: 80px;
+    }
+}
+
+/* Utility: Ensuring all images are fluid */
+img {
+    max-width: 100%;
+    height: auto;
+}

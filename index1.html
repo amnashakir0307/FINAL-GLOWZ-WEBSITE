@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GlowX Salon - Premium Footer</title>
-    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
@@ -22,9 +23,91 @@
     <div class="welcome-text">Glowx Salon</div>
 </div>
 <!-- ....................loading end................. -->
+<!-- .......................hero page....................... -->
+     <header>
+        <div class="logo">GlowZ</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="Gallery page.html">Our Team</a></li>
+                <li><a href="ContactUS.html">Contacts</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons" id="navAuth">
+            <a href="sigup.html" class="login-link">SIGNUP</a>
+            <a href="Booking-now(services).html" class="signup-btn">BOOKING NOW</a>
+        </div>
+    </header>
 
+    <section class="hero">
+        <div class="hero-text">
+            <span class="location">Premium Salon • Karachi</span>
+            <h1>Art of  Professional  Beauty</h1>
+            <div class="hero-btns">
+                <a href="Booking-now(services).html" class="book-now">Book Appointment</a>
+                <button class="workflow">
+                    <div class="play-icon">▶</div> Watch Film
+                </button>
+            </div>
+        </div>
 
-<!-- .........................barnch choose................ -->
+        <div class="hero-img-container">
+            <div class="outer-border">
+                <div class="slider-wrapper" id="slider">
+                    <img src="imgs glowz/barat1.jpg" style="display: block;">
+                    <img src="imgs glowz/barat.jpg"> <img src="imgs glowz/bride.jpg"> </div>
+            </div>
+        </div>
+        
+    </section>
+<!-- hero apge .............................. -->
+<!-- about us.................. -->
+<section class="about-section" style="padding: 100px 8%; display: flex; align-items: center; gap: 80px; flex-wrap: wrap; background-color: #1a1a1a;">
+    <div class="about-imgs" style="flex: 1; display: flex; gap: 15px; justify-content: center; min-width: 300px;">
+        <div style="border: 1px solid var(--gold-accent); padding: 8px; border-radius: 100px 100px 0 0;">
+             <img src="imgs glowz/prty1.jpg" style="width: 130px; height: 280px; object-fit: cover; border-radius: 95px 95px 0 0; display: block;">
+        </div>
+        <div style="border: 2px solid var(--gold-accent); padding: 10px; border-radius: 120px 120px 0 0; transform: translateY(-30px);">
+             <img src="imgs glowz/ne2.jpg" style="width: 150px; height: 350px; object-fit: cover; border-radius: 115px 115px 0 0; display: block;">
+        </div>
+        <div style="border: 1px solid var(--gold-accent); padding: 8px; border-radius: 100px 100px 0 0;">
+             <img src="imgs glowz/ne3.jpg" style="width: 130px; height: 280px; object-fit: cover; border-radius: 95px 95px 0 0; display: block;">
+        </div>
+    </div>
+    
+    <div class="about-text" style="flex: 1; min-width: 300px;">
+        <span style="color: var(--gold-accent); font-size: 13px; letter-spacing: 4px; text-transform: uppercase;">02 / Since 2015</span>
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 45px; color: var(--pure-white); margin: 20px 0; line-height: 1.2;">Elevating Your <br> <span style="color: var(--gold-accent); font-style: italic;">Natural Glow</span></h2>
+        <p style="color: var(--text-gray); line-height: 1.8; margin-bottom: 25px;">GlowZ Salon Karachi ka wo muqam hai jahan hum luxury aur professional care ko ek sath laate hain. Hamari team international training hasil shuda hai taake aapko mil sake behtareen hair aur skin treatments.</p>
+        <a href="service.html" style="color: var(--gold-accent); text-decoration: none; font-weight: bold; font-size: 14px; border-bottom: 1px solid var(--gold-accent); padding-bottom: 5px;">READ OUR STORY</a>
+    </div>
+</section>
+<!-- about us..................... -->
+
+<!-- servese page ............... -->
+ <section class="services-section" style="padding: 100px 8%; background-color: #161616; text-align: center;">
+    <span style="color: var(--gold-accent); letter-spacing: 4px; font-size: 12px;">03 / OUR SPECIALTIES</span>
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 40px; color: var(--pure-white); margin-top: 10px;">Luxury Experiences</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 60px;">
+        <div style="border: 1px solid var(--border-color); padding: 50px 30px; transition: 0.3s; cursor: pointer;" onmouseover="this.style.borderColor='#c5a059'" onmouseout="this.style.borderColor='rgba(197, 160, 89, 0.2)'">
+            <h3 style="color: var(--pure-white); font-family: 'Playfair Display', serif; margin-bottom: 15px;">Hair Couture</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Precision cuts, organic coloring, and luxury styling for every occasion.</p>
+        </div>
+        <div style="border: 1px solid var(--border-color); padding: 50px 30px; transition: 0.3s; cursor: pointer;" onmouseover="this.style.borderColor='#c5a059'" onmouseout="this.style.borderColor='rgba(197, 160, 89, 0.2)'">
+            <h3 style="color: var(--pure-white); font-family: 'Playfair Display', serif; margin-bottom: 15px;">Skin Aesthetics</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Advanced facials and skin rejuvenation treatments for a lasting glow.</p>
+        </div>
+        <div style="border: 1px solid var(--border-color); padding: 50px 30px; transition: 0.3s; cursor: pointer;" onmouseover="this.style.borderColor='#c5a059'" onmouseout="this.style.borderColor='rgba(197, 160, 89, 0.2)'">
+            <h3 style="color: var(--pure-white); font-family: 'Playfair Display', serif; margin-bottom: 15px;">Bridal Artistry</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Turning your big day into a masterpiece with our signature bridal looks.</p>
+        </div>
+    </div>
+</section>
+
+<!-- servese page ............... -->
+ <!--\...............barnch choose................ -->
 
 
 <div id="branch-overlay">
@@ -316,16 +399,16 @@
                         <span class="gx-select-arrow">▼</span>
                         <select id="custService" class="gx-input-field" required>
                             <option value="" disabled selected hidden></option>
-                            <optgroup label="—— HAIR ARTISTRY ——">
+                            <optgroup class="opt" label="—— HAIR ARTISTRY ——">
                                 <option>Signature Haircut & Styling</option>
                                 <option>Luxury Keratin Treatment</option>
                                 <option>Organic Hair Botox</option>
                             </optgroup>
-                            <optgroup label="—— SKIN & FACIALS ——">
+                            <optgroup  class="opt" label="—— SKIN & FACIALS ——">
                                 <option>Hydra-Glow Therapy</option>
                                 <option>24K Gold Brightening Facial</option>
                             </optgroup>
-                            <optgroup label="—— PROFESSIONAL MAKEUP ——">
+                            <optgroup label="—— PROFESSIONAL MAKEUP ——"class="opt">
                                 <option>Royal Bridal Makeup</option>
                                 <option>Signature Nikah Look</option>
                             </optgroup>
@@ -382,7 +465,7 @@
         </div>
 
         <div class="gx-rev-card">
-            <img src="imgs glowz/eng4.jpg" alt="Nikah Queen">
+            <img src="imgs glowz/ne3.jpg" alt="Nikah Queen">
             <div class="gx-rev-label">NIKAH QUEEN</div>
             <div class="gx-rev-content">
                 <h3>Sana M.</h3>
@@ -391,7 +474,7 @@
         </div>
 
         <div class="gx-rev-card">
-            <img src="imgs glowz/eng3.jpg" alt="Groom Style">
+            <img src="imgs glowz/ne1.jpg" alt="Groom Style">
             <div class="gx-rev-label">GROOM STYLE</div>
             <div class="gx-rev-content">
                 <h3>Hamza L.</h3>
