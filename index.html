@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowX Salon - Premium Footer</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="style1.css">
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="video-bg-container">
+        <video autoplay muted loop playsinline class="main-page-video">
+            <source src="imgs glowz/1077678419-preview.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+    <!-- ....locding,,,, -->
+<div id="loader-screen">
+    <!-- <div class="logo-container">
+        <img src="imgs glowz/LuZkud.jpg" alt="GLOWX" class="salon-logo-loader">
+    </div> -->
+    <div class="loader-bar"></div>
+    <div class="welcome-text">Glowx Salon</div>
+</div>
+<!-- ....................loading end................. -->
+<!-- .......................hero page....................... -->
+ 
+     <header>
+        <div class="logo">GlowZ</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="user-admin-pannl.html">User pannel</a></li>
+                <li><a href="Gallery page.html">Gallery</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons" id="navAuth">
+            <a href="sigup.html" class="login-link">SIGNUP</a>
+            <a href="index1.html#booking-now" class="signup-btn">BOOKING NOW</a>
+        </div>
+    </header>
+
+   <section class="hero">
+    <video autoplay muted loop playsinline class="hero-video-bg">
+        <source src="imgs glowz/1077678419-preview.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-text">
+        <span class="location">Premium Salon • Karachi</span>
+        <h1>Art of Professional Beauty</h1>
+        <div class="hero-btns">
+            <a href="index1.html#booking-now" class="book-now">Book Appointment</a>
+            <button class="workflow">
+                <div class="play-icon">▶</div> Watch Film
+            </button>
+        </div>
+    </div>
+
+    <div class="hero-img-container">
+        <div class="outer-border">
+            <div class="slider-wrapper" id="slider">
+                <img src="imgs glowz/barat1.jpg" style="display: block;">
+                <img src="imgs glowz/ef4902d305531713a6366ccfa4f0e048.jpg">
+                <img src="imgs glowz/walima.jpg">
+            </div>
+        </div>
+    </div>
+</section>
+    
+    
+    
+
+<!-- hero apge .............................. -->
+
+
+<!-- servese page ............... -->
+ <section class="services-section" style="padding: 100px 8%; background-color: #161616; text-align: center;">
+    <span style="color: var(--gold-accent); letter-spacing: 4px; font-size: 12px;">03 / OUR SPECIALTIES</span>
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 40px; color: var(--pure-white); margin-top: 10px;">Luxury Experiences</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 60px;">
+        <div style="border: 4px solid var(--border-color); padding: 50px 30px; transition: 0.3s; cursor: pointer; background-color: #121212;border-radius:75px;" onmouseover="this.style.borderColor='#c5a059'" onmouseout="this.style.borderColor='rgba(197, 160, 89, 0.2)'">
+            <h3 style="color: var(--pure-white); font-family: 'Playfair Display', serif; margin-bottom: 15px; color: #c5a059;">Hair Couture</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Precision cuts, organic coloring, and luxury styling for every occasion.</p>
+        </div>
+        <div style="border: 4px solid var(--border-color); padding: 50px 30px; transition: 0.3s; cursor: pointer; background-color: #121212;" onmouseover="this.style.borderColor='#c5a059'" onmouseout="this.style.borderColor='rgba(197, 160, 89, 0.2)'">
+            <h3 style="color: var(--pure-white); font-family: 'Playfair Display', serif; margin-bottom: 15px; color: #c5a059;">Skin Aesthetics</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Advanced facials and skin rejuvenation treatments for a lasting glow.</p>
+        </div>
+        <div style="border: 4px solid var(--border-color); padding: 50px 30px; transition: 0.3s; cursor: pointer; background-color: #121212;border-radius:65px;" onmouseover="this.style.borderColor='#c5a059'" onmouseout="this.style.borderColor='rgba(197, 160, 89, 0.2)'">
+            <h3 style="color: var(--pure-white); font-family: 'Playfair Display', serif; margin-bottom: 15px; color: #c5a059;">Bridal Artistry</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Turning your big day into a masterpiece with our signature bridal looks.</p>
+        </div>
+    </div>
+</section>
+
+<!-- servese page ............... -->
+ <!-- about us.................. -->
+<section class="about-section" style="padding: 100px 8%; display: flex; align-items: center; gap: 80px; flex-wrap: wrap; background-color: #1a1a1a;">
+    <div class="about-imgs" style="flex: 1; display: flex; gap: 15px; justify-content: center; min-width: 300px;">
+        <div style="border: 1px solid var(--gold-accent); padding: 8px; border-radius: 100px 100px 0 0;">
+             <img src="imgs glowz/walima2.jpg" style="width: 130px; height: 280px; object-fit: cover; border-radius: 95px 95px 0 0; display: block;">
+        </div>
+        <div style="border: 2px solid var(--gold-accent); padding: 10px; border-radius: 120px 120px 0 0; transform: translateY(-30px);">
+             <img src="imgs glowz/ne2.jpg" style="width: 150px; height: 350px; object-fit: cover; border-radius: 115px 115px 0 0; display: block;">
+        </div>
+        <div style="border: 1px solid var(--gold-accent); padding: 8px; border-radius: 100px 100px 0 0;">
+             <img src="imgs glowz/ne3.jpg" style="width: 130px; height: 280px; object-fit: cover; border-radius: 95px 95px 0 0; display: block;">
+        </div>
+    </div>
+    
+    <div class="about-text" style="flex: 1; min-width: 300px;">
+        <span style="color: var(--gold-accent); font-size: 13px; letter-spacing: 4px; text-transform: uppercase;">02 / Since 2015</span>
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 45px; color: var(--pure-white); margin: 20px 0; line-height: 1.2;">Elevating Your <br> <span style="color: var(--gold-accent); font-style: italic;">Natural Glow</span></h2>
+        <p style="color: var(--text-gray); line-height: 1.8; margin-bottom: 25px;">GlowZ Salon Karachi ka wo muqam hai jahan hum luxury aur professional care ko ek sath laate hain. Hamari team international training hasil shuda hai taake aapko mil sake behtareen hair aur skin treatments.</p>
+        <a href="service.html" style="color: var(--gold-accent); text-decoration: none; font-weight: bold; font-size: 14px; border-bottom: 1px solid var(--gold-accent); padding-bottom: 5px;">READ OUR STORY</a>
+    </div>
+</section>
+<!-- about us..................... -->
+ <!--\...............barnch choose................ -->
+
+
+<div id="branch-overlay">
+    <div class="gx-branch-box">
+        <img src="imgs glowz/LuZkud.jpg" alt="Logo" class="gx-branch-logo">
+        <h2>Select Branch</h2>
+        <p class="gx-branch-subtitle">Choose your city to find the nearest GlowX studio.</p>
+
+        <div class="gx-city-grid">
+            <div class="gx-city-card" id="khiBtn" onclick="selectGlowCity('Karachi')">
+                <i class="fa-solid fa-city"></i>
+                <p>Karachi</p>
+            </div>
+            <div class="gx-city-card" id="lhrBtn" onclick="selectGlowCity('Lahore')">
+                <i class="fa-solid fa-mosque"></i>
+                <p>Lahore</p>
+            </div>
+        </div>
+
+        <div class="gx-select-container">
+            <label class="gx-area-label">Choose Neighborhood</label>
+            <select id="gxAreaSelect" class="gx-select-field" disabled>
+                <option value="">Select city first...</option>
+            </select>
+        </div>
+
+        <button class="gx-continue-btn" onclick="finishSelection()">Explore Services</button>
+    </div>
+</div>
+
+<div id="main-site-wrapper" style="display: none;">
+    </div>
+
+<!-- brnchose end........................ -->
+<!-- ...............................feedback.............. -->
+ <section class="gx-reviews-section">
+    <div class="gx-rev-header">
+        <span>Testimonials</span>
+        <h2>CLIENT STORIES</h2>
+    </div>
+
+    <div class="gx-rev-slider-container">
+        <div class="gx-review-card">
+            <i class="fa-solid fa-quote-right gx-quote-icon"></i>
+            <div class="gx-stars">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+            </div>
+            <p class="gx-review-text">"GlowX ne mera bridal look umeed se barh kar banaya. Har koi mere makeup ki tareef kar raha tha. Shukriya Arham & Sara!"</p>
+            <div class="gx-client-info">
+                <img src="https://i.pravatar.cc/150?u=1" class="gx-client-img" alt="Client">
+                <div class="gx-client-name">
+                    <h4>Ayesha Khan</h4>
+                    <p>Happy Bride</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="gx-review-card">
+            <i class="fa-solid fa-quote-right gx-quote-icon"></i>
+            <div class="gx-stars">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+            </div>
+            <p class="gx-review-text">"The best hair transformation I've ever had. Arham is truly a magician when it comes to hair styling and color."</p>
+            <div class="gx-client-info">
+                <img src="https://i.pravatar.cc/150?u=2" class="gx-client-img" alt="Client">
+                <div class="gx-client-name">
+                    <h4>Zainab Ali</h4>
+                    <p>Corporate Client</p>
+                </div>
+            </div>
+        </div>
+ <div class="gx-review-card">
+            <i class="fa-solid fa-quote-right gx-quote-icon"></i>
+            <div class="gx-stars">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+            </div>
+            <p class="gx-review-text">"The best hair transformation I've ever had. Arham is truly a magician when it comes to hair styling and color."</p>
+            <div class="gx-client-info">
+                <img src="https://i.pravatar.cc/150?u=2" class="gx-client-img" alt="Client">
+                <div class="gx-client-name">
+                    <h4>Zainab Ali</h4>
+                    <p>Corporate Client</p>
+                </div>
+            </div>
+        </div>
+ <div class="gx-review-card">
+            <i class="fa-solid fa-quote-right gx-quote-icon"></i>
+            <div class="gx-stars">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+            </div>
+            <p class="gx-review-text">"The best hair transformation I've ever had. Arham is truly a magician when it comes to hair styling and color."</p>
+            <div class="gx-client-info">
+                <img src="https://i.pravatar.cc/150?u=2" class="gx-client-img" alt="Client">
+                <div class="gx-client-name">
+                    <h4>Zainab Ali</h4>
+                    <p>Corporate Client</p>
+                </div>
+            </div>
+        </div>
+ <div class="gx-review-card">
+            <i class="fa-solid fa-quote-right gx-quote-icon"></i>
+            <div class="gx-stars">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+            </div>
+            <p class="gx-review-text">"The best hair transformation I've ever had. Arham is truly a magician when it comes to hair styling and color."</p>
+            <div class="gx-client-info">
+                <img src="https://i.pravatar.cc/150?u=2" class="gx-client-img" alt="Client">
+                <div class="gx-client-name">
+                    <h4>Zainab Ali</h4>
+                    <p>Corporate Client</p>
+                </div>
+            </div>
+        </div>
+ <div class="gx-review-card">
+            <i class="fa-solid fa-quote-right gx-quote-icon"></i>
+            <div class="gx-stars">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+            </div>
+            <p class="gx-review-text">"The best hair transformation I've ever had. Arham is truly a magician when it comes to hair styling and color."</p>
+            <div class="gx-client-info">
+                <img src="https://i.pravatar.cc/150?u=2" class="gx-client-img" alt="Client">
+                <div class="gx-client-name">
+                    <h4>Zainab Ali</h4>
+                    <p>Corporate Client</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="gx-review-card">
+            <i class="fa-solid fa-quote-right gx-quote-icon"></i>
+            <div class="gx-stars">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+            </div>
+            <p class="gx-review-text">"Pehli dafa mujhe apni skin par itna glow mehsoos hua. Skin treatment was very professional and relaxing."</p>
+            <div class="gx-client-info">
+                <img src="https://i.pravatar.cc/150?u=3" class="gx-client-img" alt="Client">
+                <div class="gx-client-name">
+                    <h4>Mahnoor Malik</h4>
+                    <p>Regular Member</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="gx-review-card">
+            <i class="fa-solid fa-quote-right gx-quote-icon"></i>
+            <div class="gx-stars">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+            </div>
+            <p class="gx-review-text">"GlowX ne mera bridal look umeed se barh kar banaya. Har koi mere makeup ki tareef kar raha tha."</p>
+            <div class="gx-client-info">
+                <img src="https://i.pravatar.cc/150?u=4" class="gx-client-img" alt="Client">
+                <div class="gx-client-name">
+                    <h4>Ayesha Khan</h4>
+                    <p>Happy Bride</p>
+                </div>
+            </div>
+        </div>
+        </div>
+        
+<!-- feedback.................. -->
+<!-- expert   ............................................................ -->
+ <section class="specialties-section golden-disco-bg">
+<section class="gx-experts-wrapper">
+    <div class="gx-header-container">
+        <span class="gx-sub-heading">Creative Minds</span>
+        <h2 class="gx-main-heading">MEET THE EXPERTS</h2>
+    </div>
+
+    <div class="gx-experts-grid">
+        
+        <div class="gx-expert-card">
+            <div class="gx-outline-text">SARA</div>
+            <div class="gx-expert-img-box">
+                <img src="imgs glowz/artsi2.avif" alt="Sara Ahmed">
+            </div>
+            <div class="gx-expert-info">
+                <h3>SARA AHMED</h3>
+                <span>Creative Director</span>
+                <p>Specializing in royal bridal transformations and signature luxury glow makeovers with a decade of expertise.</p>
+                <div class="gx-expert-socials">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="gx-expert-card">
+            <div class="gx-outline-text">ARHAM</div>
+            <div class="gx-expert-img-box">
+                <img src="imgs glowz/arts3.jfif" alt="Arham Ali">
+            </div>
+            <div class="gx-expert-info">
+                <h3>ARHAM ALI</h3>
+                <span>Master Hair Artisan</span>
+                <p>Master of hair sculpting and color transitions. Arham brings art and precision to every single strand.</p>
+                <div class="gx-expert-socials">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="gx-expert-card">
+            <div class="gx-outline-text">DUA</div>
+            <div class="gx-expert-img-box">
+                <img src="imgs glowz/artist1.jfif" alt="Dua Malik">
+            </div>
+            <div class="gx-expert-info">
+                <h3>DUA MALIK</h3>
+                <span>Aesthetic Expert</span>
+                <p>Ensuring the perfect skin glow for your special day through advanced aesthetic techniques and care.</p>
+                <div class="gx-expert-socials">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-snapchat"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </section>
+
+<!-- expert end .................................................. -->
+
+
+
+<!-- about us.............................. -->
+<section class="gx-lp-main-container">
+    
+    <div class="gx-lp-story-wrapper">
+        <div class="gx-lp-image-container">
+            <img src="imgs glowz/walima.jpg" class="gx-lp-main-photo" alt="GlowX Luxury">
+            <div class="gx-lp-gold-badge">THE<br>GLOWX<br>EXPERIENCE</div>
+        </div>
+        
+        <div class="gx-lp-text-content">
+            <h2 class="gx-lp-title">Beyond Beauty.<br>A Signature Artistry.</h2>
+            <p class="gx-lp-description">
+                At GlowX, we believe that beauty is not just a service, but a form of expression. Our journey began with a vision to create a sanctuary where luxury meets personalized precision.
+            </p>
+            <p class="gx-lp-description">
+                Every stroke and every style is handled by world-class artisans dedicated to revealing your most radiant self. We don't just follow trends; we set the standard.
+            </p>
+        </div>
+    </div>
+
+    <div class="gx-lp-values-row">
+        <div class="gx-lp-value-item">
+            <h3 class="gx-lp-value-heading">PURITY</h3>
+            <p class="gx-lp-value-text">We source exclusive,  from across the globe to royal treatment.</p>
+        </div>
+        
+        <div class="gx-lp-value-item">
+            <h3 class="gx-lp-value-heading">PRECISION</h3>
+            <p class="gx-lp-value-text">Our team consists of internationally trained stylists\our only baseline.</p>
+        </div>
+        <div class="gx-lp-value-item">
+            <h3 class="gx-lp-value-heading">PRIVACY</h3>
+            <p class="gx-lp-value-text">Experience grooming in an atmosphere of absolute of mind is as important as your look.</p>
+        </div>
+    </div>
+
+</section>
+<!-- about us end................................ -->
+
+
+
+<!-- booking  now -->
+    <div class="gx-booking-wrapper" id="booking-now">
+        <div class="gx-main-container">
+            <div class="gx-side-banner">
+                <div class="gx-banner-content">
+                    <p class="gx-est">ESTABLISHED 2024</p>
+                    <h1>GLOWX STUDIO</h1>
+                </div>
+            </div>
+
+            <div class="gx-form-container" style="background-color:#121212">
+                <h2 class="gx-section-title">Private Booking</h2>
+                <form id="reservationForm">
+                    <div class="gx-input-group">
+                        <input type="text" id="custName" class="gx-input-field" placeholder=" " required>
+                        <label>Full Name</label>
+                    </div>
+
+                    <div class="gx-input-group">
+                        <input type="tel" id="custPhone" class="gx-input-field" placeholder=" " required pattern="[0-9]{10,14}">
+                        <label>Phone Number</label>
+                    </div>
+
+                    <div class="gx-input-group">
+                        <span class="gx-select-arrow">▼</span>
+                        <select id="custService" class="gx-input-field" required>
+                            <option value="" disabled selected hidden></option>
+                            <optgroup class="opt" label="—— HAIR ARTISTRY ——">
+                                <option>Signature Haircut & Styling</option>
+                                <option>Luxury Keratin Treatment</option>
+                                <option>Organic Hair Botox</option>
+                            </optgroup>
+                            <optgroup  class="opt" label="—— SKIN & FACIALS ——">
+                                <option>Hydra-Glow Therapy</option>
+                                <option>24K Gold Brightening Facial</option>
+                            </optgroup>
+                            <optgroup label="—— PROFESSIONAL MAKEUP ——"class="opt">
+                                <option>Royal Bridal Makeup</option>
+                                <option>Signature Nikah Look</option>
+                            </optgroup>
+                        </select>
+                        <label>Service Type</label>
+                    </div>
+
+                    <div class="gx-input-group">
+                        <input type="date" id="bookingDate" class="gx-input-field" required>
+                        <label>Desired Date</label>
+                    </div>
+
+                    <span class="gx-time-title">AVAILABLE TIME SLOTS</span>
+                    <div class="gx-time-grid" id="timeGrid">
+                        <div class="gx-time-chip">10:00 AM</div>
+                        <div class="gx-time-chip">12:30 PM</div>
+                        <div class="gx-time-chip">02:00 PM</div>
+                        <div class="gx-time-chip">04:30 PM</div>
+                        <div class="gx-time-chip">06:00 PM</div>
+                        <div class="gx-time-chip">08:30 PM</div>
+                    </div>
+                    <input type="hidden" id="selectedTime">
+
+                    <button type="submit" id="submitBtn" class="gx-submit-btn">Confirm Reservation</button>
+                </form>
+            </div>
+        </div>
+    </div>
+<!-- booking now end -->
+<!-- .....gallery section satrt..... -->
+ <section class="gx-review-section">
+    <div class="gx-rev-header">
+        <span>Luxury Experiences</span>
+        <h2>CLIENT STORIES</h2>
+    </div>
+
+    <div class="gx-rev-slider">
+        <div class="gx-rev-card">
+            <img src="imgs glowz/barat1.jpg" alt="Barat Glam">
+            <div class="gx-rev-label">BARAT GLAM</div>
+            <div class="gx-rev-content">
+                <h3>Ayesha K.</h3>
+                <p>"The most elegant and royal transformation for my big day."</p>
+            </div>
+        </div>
+        
+        <div class="gx-rev-card">
+            <img src="imgs glowz/walima.jpg" alt="Walima Glow">
+            <div class="gx-rev-label">WALIMA GLOW</div>
+            <div class="gx-rev-content">
+                <h3>Zainab R.</h3>
+                <p>"Soft, glowing, and sophisticated. Truly a dream look."</p>
+            </div>
+        </div>
+
+        <div class="gx-rev-card">
+            <img src="imgs glowz/ne3.jpg" alt="Nikah Queen">
+            <div class="gx-rev-label">NIKAH QUEEN</div>
+            <div class="gx-rev-content">
+                <h3>Sana M.</h3>
+                <p>"Royal vibes and perfect precision in every detail."</p>
+            </div>
+        </div>
+
+        <div class="gx-rev-card">
+            <img src="imgs glowz/ne1.jpg" alt="Groom Style">
+            <div class="gx-rev-label">GROOM STYLE</div>
+            <div class="gx-rev-content">
+                <h3>Hamza L.</h3>
+                <p>"Modern grooming at its finest. Highly professional."</p>
+            </div>
+        </div>
+
+        <div class="gx-rev-card">
+            <img src="imgs glowz/eng4.jpg" alt="Mehndi Vibes">
+            <div class="gx-rev-label">MEHNDI VIBES</div>
+            <div class="gx-rev-content">
+                <h3>Dua X.</h3>
+                <p>"Vibrant, fresh, and beautiful vibes for Mehndi."</p>
+            </div>
+        </div>
+    </div>
+
+    <a href="Gallery page.html" class="gx-view-btn">Explore more </a>
+</section>
+<!-- .....................gallery end................. -->
+
+<!-- ............faq setion start................................ -->
+ <section id="fq" class="faq-section golden-disco-bg" style=" background-color: #070606;" >
+  <div class="gx-faq-wrapper"style=" background-color: #070606;">
+        <div class="gx-faq-container">
+            <div class="gx-faq-header">
+                <h1 class="gx-faq-title">Concierge & FAQ</h1>
+                <p class="gx-faq-subtitle">Everything you need to know about the GlowX experience.</p>
+            </div>
+
+            <div class="gx-accordion-item">
+                <button class="gx-accordion-header">
+                    What defines the GlowX signature service?
+                    <span class="gx-accordion-icon">+</span>
+                </button>
+                <div class="gx-accordion-content">
+                    <p class="gx-accordion-text">
+                        Our signature service combines world-class organic products with advanced aesthetic techniques, ensuring each client leaves with a personalized glow that lasts.
+                    </p>
+                </div>
+            </div>
+
+            <div class="gx-accordion-item">
+                <button class="gx-accordion-header">
+                    How do I manage my bookings?
+                    <span class="gx-accordion-icon">+</span>
+                </button>
+                <div class="gx-accordion-content">
+                    <p class="gx-accordion-text">
+                        Once you login to your GlowX account, you can view, reschedule, or cancel your appointments directly from your private dashboard.
+                    </p>
+                </div>
+            </div>
+
+            <div class="gx-accordion-item">
+                <button class="gx-accordion-header">
+                    Are the products used skin-sensitive?
+                    <span class="gx-accordion-icon">+</span>
+                </button>
+                <div class="gx-accordion-content">
+                    <p class="gx-accordion-text">
+                        Absolutely. We prioritize hypoallergenic and dermatologically tested products. Please inform your specialist of any specific allergies during your consultation.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div></section>
+<!-- ............faq setion end................................ -->
+
+<!-- ......................footer start............... -->
+
+    <footer class="glowx-footer">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-col brand-section">
+                    <div class="footer-logo">
+                        <img src="1000052690.png" alt="GlowX Salon">
+                    </div>
+                    <p class="brand-desc">
+                        Professional beauty studio dedicated to luxury care. Transform your look with our expert stylists and modern AI solutions.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="index1.html">Hero Experience</a></li>
+                        <li><a href="index1.html#ai">AI Chatbot</a></li>
+                        <li><a href="index1.html#booking-now">Book Appointment</a></li>
+                        <li><a href="index1.html#fq">Common FAQ's</a></li>
+                        <li><a href="#">Client Feedback</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="Gallery page.html">The Studio</a></li>
+                        <li><a href="service.html">Our Services</a></li>
+                        <li><a href="user-admin-pannl.html">user pannel</a></li>
+                        <li><a href="admin.html">admin pannel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p class="newsletter-text">GET EXCLUSIVE BEAUTY UPDATES</p>
+                    <div class="input-group">
+                        <input type="email" placeholder="EMAIL ADDRESS">
+                        <button>JOIN</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 GLOWX SALON & STUDIO</p>
+                <p>Designed for Perfection</p>
+            </div>
+        </div>
+    </footer>
+<!-- ................footerend................. -->
+<!-- ...............................ai cht bot -->
+ <div id="chatbot-btn">💬</div>
+
+<div id="chatbot"id="ai">
+    <div class="chat-header">
+        <span>Glowx Smart Assistant ✨</span>
+        <button onclick="toggleChat()">✕</button>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+        <div class="msg bot">
+            Welcome to <b>Glowx Salon</b> 💖<br>
+            I am your personal beauty assistant.<br>
+            Ask anything in English, Roman Urdu, or Urdu.
+            <div class="msg-options">
+                <button onclick="copyMsg(this)">📋 Copy</button>
+                <button onclick="replyMsg(this)">↩️ Reply</button>
+            </div>
+        </div>
+
+        <div class="quick-btns">
+            <button onclick="quick('services')">💇 Services</button>
+            <button onclick="quick('price')">💰 Price</button>
+            <button onclick="quick('bridal')">👰 Bridal</button>
+            <button onclick="quick('appointment')">📅 Book</button>
+            <button onclick="quick('branch')">📍 Branch</button>
+            <button onclick="quick('offers')">🎁 Offers</button>
+            <button onclick="quick('contact')">📞 Contact</button>
+        </div>
+    </div>
+
+    <div class="chat-footer">
+        <input id="userInput" placeholder="Type your question..." onkeypress="handleKey(event)"/>
+        <button onclick="send()">Send</button>
+    </div>
+</div>
+<script src="index1.js"></script>
+</body>
+  </html>
+                          
