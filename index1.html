@@ -14,6 +14,12 @@
  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
+    <div class="video-bg-container">
+        <video autoplay muted loop playsinline class="main-page-video">
+            <source src="imgs glowz/1077678419-preview.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
     <!-- ....locding,,,, -->
 <div id="loader-screen">
     <!-- <div class="logo-container">
@@ -24,49 +30,83 @@
 </div>
 <!-- ....................loading end................. -->
 <!-- .......................hero page....................... -->
+ 
      <header>
         <div class="logo">GlowZ</div>
         <nav>
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="service.html">Services</a></li>
-                <li><a href="Gallery page.html">Our Team</a></li>
-                <li><a href="ContactUS.html">Contacts</a></li>
+                <li><a href="user-admin-pannl.html">User pannel</a></li>
+                <li><a href="Gallery page.html">Gallery</a></li>
             </ul>
         </nav>
         <div class="auth-buttons" id="navAuth">
             <a href="sigup.html" class="login-link">SIGNUP</a>
-            <a href="Booking-now(services).html" class="signup-btn">BOOKING NOW</a>
+            <a href="index1.html#booking-now" class="signup-btn">BOOKING NOW</a>
         </div>
     </header>
 
-    <section class="hero">
-        <div class="hero-text">
-            <span class="location">Premium Salon • Karachi</span>
-            <h1>Art of  Professional  Beauty</h1>
-            <div class="hero-btns">
-                <a href="Booking-now(services).html" class="book-now">Book Appointment</a>
-                <button class="workflow">
-                    <div class="play-icon">▶</div> Watch Film
-                </button>
-            </div>
-        </div>
+   <section class="hero">
+    <video autoplay muted loop playsinline class="hero-video-bg">
+        <source src="imgs glowz/1077678419-preview.mp4" type="video/mp4">
+    </video>
 
-        <div class="hero-img-container">
-            <div class="outer-border">
-                <div class="slider-wrapper" id="slider">
-                    <img src="imgs glowz/barat1.jpg" style="display: block;">
-                    <img src="imgs glowz/barat.jpg"> <img src="imgs glowz/bride.jpg"> </div>
+    <div class="hero-text">
+        <span class="location">Premium Salon • Karachi</span>
+        <h1>Art of Professional Beauty</h1>
+        <div class="hero-btns">
+            <a href="index1.html#booking-now" class="book-now">Book Appointment</a>
+            <button class="workflow">
+                <div class="play-icon">▶</div> Watch Film
+            </button>
+        </div>
+    </div>
+
+    <div class="hero-img-container">
+        <div class="outer-border">
+            <div class="slider-wrapper" id="slider">
+                <img src="imgs glowz/barat1.jpg" style="display: block;">
+                <img src="imgs glowz/ef4902d305531713a6366ccfa4f0e048.jpg">
+                <img src="imgs glowz/walima.jpg">
             </div>
         </div>
-        
-    </section>
+    </div>
+</section>
+    
+    
+    
+
 <!-- hero apge .............................. -->
-<!-- about us.................. -->
+
+
+<!-- servese page ............... -->
+ <section class="services-section" style="padding: 100px 8%; background-color: #161616; text-align: center;">
+    <span style="color: var(--gold-accent); letter-spacing: 4px; font-size: 12px;">03 / OUR SPECIALTIES</span>
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 40px; color: var(--pure-white); margin-top: 10px;">Luxury Experiences</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 60px;">
+        <div style="border: 4px solid var(--border-color); padding: 50px 30px; transition: 0.3s; cursor: pointer; background-color: #121212;border-radius:75px;" onmouseover="this.style.borderColor='#c5a059'" onmouseout="this.style.borderColor='rgba(197, 160, 89, 0.2)'">
+            <h3 style="color: var(--pure-white); font-family: 'Playfair Display', serif; margin-bottom: 15px; color: #c5a059;">Hair Couture</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Precision cuts, organic coloring, and luxury styling for every occasion.</p>
+        </div>
+        <div style="border: 4px solid var(--border-color); padding: 50px 30px; transition: 0.3s; cursor: pointer; background-color: #121212;" onmouseover="this.style.borderColor='#c5a059'" onmouseout="this.style.borderColor='rgba(197, 160, 89, 0.2)'">
+            <h3 style="color: var(--pure-white); font-family: 'Playfair Display', serif; margin-bottom: 15px; color: #c5a059;">Skin Aesthetics</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Advanced facials and skin rejuvenation treatments for a lasting glow.</p>
+        </div>
+        <div style="border: 4px solid var(--border-color); padding: 50px 30px; transition: 0.3s; cursor: pointer; background-color: #121212;border-radius:65px;" onmouseover="this.style.borderColor='#c5a059'" onmouseout="this.style.borderColor='rgba(197, 160, 89, 0.2)'">
+            <h3 style="color: var(--pure-white); font-family: 'Playfair Display', serif; margin-bottom: 15px; color: #c5a059;">Bridal Artistry</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Turning your big day into a masterpiece with our signature bridal looks.</p>
+        </div>
+    </div>
+</section>
+
+<!-- servese page ............... -->
+ <!-- about us.................. -->
 <section class="about-section" style="padding: 100px 8%; display: flex; align-items: center; gap: 80px; flex-wrap: wrap; background-color: #1a1a1a;">
     <div class="about-imgs" style="flex: 1; display: flex; gap: 15px; justify-content: center; min-width: 300px;">
         <div style="border: 1px solid var(--gold-accent); padding: 8px; border-radius: 100px 100px 0 0;">
-             <img src="imgs glowz/prty1.jpg" style="width: 130px; height: 280px; object-fit: cover; border-radius: 95px 95px 0 0; display: block;">
+             <img src="imgs glowz/walima2.jpg" style="width: 130px; height: 280px; object-fit: cover; border-radius: 95px 95px 0 0; display: block;">
         </div>
         <div style="border: 2px solid var(--gold-accent); padding: 10px; border-radius: 120px 120px 0 0; transform: translateY(-30px);">
              <img src="imgs glowz/ne2.jpg" style="width: 150px; height: 350px; object-fit: cover; border-radius: 115px 115px 0 0; display: block;">
@@ -84,29 +124,6 @@
     </div>
 </section>
 <!-- about us..................... -->
-
-<!-- servese page ............... -->
- <section class="services-section" style="padding: 100px 8%; background-color: #161616; text-align: center;">
-    <span style="color: var(--gold-accent); letter-spacing: 4px; font-size: 12px;">03 / OUR SPECIALTIES</span>
-    <h2 style="font-family: 'Playfair Display', serif; font-size: 40px; color: var(--pure-white); margin-top: 10px;">Luxury Experiences</h2>
-    
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 60px;">
-        <div style="border: 1px solid var(--border-color); padding: 50px 30px; transition: 0.3s; cursor: pointer;" onmouseover="this.style.borderColor='#c5a059'" onmouseout="this.style.borderColor='rgba(197, 160, 89, 0.2)'">
-            <h3 style="color: var(--pure-white); font-family: 'Playfair Display', serif; margin-bottom: 15px;">Hair Couture</h3>
-            <p style="font-size: 14px; line-height: 1.6;">Precision cuts, organic coloring, and luxury styling for every occasion.</p>
-        </div>
-        <div style="border: 1px solid var(--border-color); padding: 50px 30px; transition: 0.3s; cursor: pointer;" onmouseover="this.style.borderColor='#c5a059'" onmouseout="this.style.borderColor='rgba(197, 160, 89, 0.2)'">
-            <h3 style="color: var(--pure-white); font-family: 'Playfair Display', serif; margin-bottom: 15px;">Skin Aesthetics</h3>
-            <p style="font-size: 14px; line-height: 1.6;">Advanced facials and skin rejuvenation treatments for a lasting glow.</p>
-        </div>
-        <div style="border: 1px solid var(--border-color); padding: 50px 30px; transition: 0.3s; cursor: pointer;" onmouseover="this.style.borderColor='#c5a059'" onmouseout="this.style.borderColor='rgba(197, 160, 89, 0.2)'">
-            <h3 style="color: var(--pure-white); font-family: 'Playfair Display', serif; margin-bottom: 15px;">Bridal Artistry</h3>
-            <p style="font-size: 14px; line-height: 1.6;">Turning your big day into a masterpiece with our signature bridal looks.</p>
-        </div>
-    </div>
-</section>
-
-<!-- servese page ............... -->
  <!--\...............barnch choose................ -->
 
 
@@ -269,6 +286,7 @@
         
 <!-- feedback.................. -->
 <!-- expert   ............................................................ -->
+ <section class="specialties-section golden-disco-bg">
 <section class="gx-experts-wrapper">
     <div class="gx-header-container">
         <span class="gx-sub-heading">Creative Minds</span>
@@ -326,6 +344,7 @@
         </div>
 
     </div>
+    </section>
 
 <!-- expert end .................................................. -->
 
@@ -373,7 +392,7 @@
 
 
 <!-- booking  now -->
-    <div class="gx-booking-wrapper">
+    <div class="gx-booking-wrapper" id="booking-now">
         <div class="gx-main-container">
             <div class="gx-side-banner">
                 <div class="gx-banner-content">
@@ -382,7 +401,7 @@
                 </div>
             </div>
 
-            <div class="gx-form-container">
+            <div class="gx-form-container" style="background-color:#121212">
                 <h2 class="gx-section-title">Private Booking</h2>
                 <form id="reservationForm">
                     <div class="gx-input-group">
@@ -497,7 +516,8 @@
 <!-- .....................gallery end................. -->
 
 <!-- ............faq setion start................................ -->
-  <div class="gx-faq-wrapper">
+ <section id="fq" class="faq-section golden-disco-bg" style=" background-color: #070606;" >
+  <div class="gx-faq-wrapper"style=" background-color: #070606;">
         <div class="gx-faq-container">
             <div class="gx-faq-header">
                 <h1 class="gx-faq-title">Concierge & FAQ</h1>
@@ -541,7 +561,7 @@
             </div>
 
         </div>
-    </div>
+    </div></section>
 <!-- ............faq setion end................................ -->
 
 <!-- ......................footer start............... -->
@@ -568,10 +588,10 @@
                 <div class="footer-col">
                     <h3>Explore</h3>
                     <ul>
-                        <li><a href="#">Hero Experience</a></li>
-                        <li><a href="#">AI Chatbot</a></li>
-                        <li><a href="#">Book Appointment</a></li>
-                        <li><a href="#">Common FAQ's</a></li>
+                        <li><a href="index1.html">Hero Experience</a></li>
+                        <li><a href="index1.html#ai">AI Chatbot</a></li>
+                        <li><a href="index1.html#booking-now">Book Appointment</a></li>
+                        <li><a href="index1.html#fq">Common FAQ's</a></li>
                         <li><a href="#">Client Feedback</a></li>
                     </ul>
                 </div>
@@ -579,10 +599,10 @@
                 <div class="footer-col">
                     <h3>Contact Us</h3>
                     <ul>
-                        <li><a href="#">The Studio</a></li>
-                        <li><a href="#">Our Services</a></li>
-                        <li><a href="#">Thank You Page</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="Gallery page.html">The Studio</a></li>
+                        <li><a href="service.html">Our Services</a></li>
+                        <li><a href="user-admin-pannl.html">user pannel</a></li>
+                        <li><a href="admin.html">admin pannel</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -606,7 +626,7 @@
 <!-- ...............................ai cht bot -->
  <div id="chatbot-btn">💬</div>
 
-<div id="chatbot">
+<div id="chatbot"id="ai">
     <div class="chat-header">
         <span>Glowx Smart Assistant ✨</span>
         <button onclick="toggleChat()">✕</button>

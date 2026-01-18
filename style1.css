@@ -379,7 +379,7 @@ body {
 .gx-banner-content h1 { font-family: 'Cinzel', serif; font-size: 32px; letter-spacing: 4px; margin: 10px 0; }
 .gx-est { letter-spacing: 5px; font-size: 10px; color: var(--gx-gold); margin: 0; }
 
-.gx-form-container { padding: 50px; background: #0f0f0f; }
+.gx-form-container { padding: 50px; background: #121212; }
 
 .gx-section-title {
     font-family: 'Cinzel', serif;
@@ -1794,4 +1794,430 @@ select:focus{
 img {
     max-width: 100%;
     height: auto;
+}
+/* --- 1. GLOBAL LAYOUT FIX --- */
+* {
+    box-sizing: border-box; /* Elements ko screen se bahar jane se rokta hai */
+}
+
+html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Mobile par horizontal shake khatam karega */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Footer ke baad ka margin khatam karne ke liye */
+main, section {
+    flex-shrink: 0;
+}
+
+footer {
+    margin-top: auto; /* Footer hamesha screen ke bottom par rahega */
+    width: 100%;
+}
+
+/* --- 2. BOOKING FORM RESPONSIVE FIX --- */
+.reservation-container {
+    width: 95%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+#reservationForm input, 
+#reservationForm select {
+    width: 100%;
+    background: transparent;
+    border-bottom: 1px solid #b8926a;
+    color: #fff;
+    padding: 12px 5px;
+    font-size: 16px; /* Mobile zoom issue fix */
+}
+
+/* Time Chips Grid Fix */
+.gx-time-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Mobile par 2 columns */
+    gap: 10px;
+    margin-top: 15px;
+}
+
+@media (min-width: 768px) {
+    .gx-time-grid {
+        grid-template-columns: repeat(3, 1fr); /* Desktop par 3 columns */
+    }
+}
+
+/* --- 3. GALLERY & IMAGES RESPONSIVE --- */
+.gx-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    justify-content: center;
+}
+
+.gx-gallery img {
+    width: 100%; /* Mobile par full width */
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+@media (min-width: 600px) {
+    .gx-gallery img {
+        width: calc(50% - 10px); /* Tablet par 2 images */
+    }
+}
+
+@media (min-width: 1024px) {
+    .gx-gallery img {
+        width: calc(33.33% - 10px); /* Desktop par 3 images */
+    }
+}
+
+/* --- 4. NEWSLETTER & FOOTER FIX --- */
+.newsletter-section {
+    padding: 40px 5%;
+    text-align: center;
+    width: 100%;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column; /* Mobile par upar niche */
+    gap: 15px;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .newsletter-form {
+        flex-direction: row; /* Desktop par ek line mein */
+        justify-content: center;
+    }
+}
+
+/* FAQ Responsive */
+.faq-item {
+    width: 90%;
+    margin: 10px auto;
+}
+/* --- 1. GLOBAL RESET & OVERFLOW FIX --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Mobile par page ko left-right hilne se rokta hai */
+    background-color: #0a0a0a;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- 2. HERO SLIDER STABILITY --- */
+#slider {
+    width: 100%;
+    height: 70vh; /* Mobile par screen ke hisaab se adjust hoga */
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+
+#slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none; /* JS handle karega */
+}
+
+/* --- 3. LUXURY BOOKING FORM (RESPONSIVE) --- */
+.reservation-section {
+    padding: 60px 5%;
+}
+
+#reservationForm {
+    width: 100% !important;
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 25px;
+    background: #111;
+    border: 1px solid #c5a059;
+}
+
+/* Time Slots Grid Fix */
+.time-slots-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Mobile par 2 columns */
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.gx-time-chip {
+    padding: 12px 5px;
+    text-align: center;
+    border: 1px solid #333;
+    font-size: 13px;
+    cursor: pointer;
+    background: transparent;
+    transition: 0.3s ease;
+}
+
+.gx-time-chip.is-active {
+    border-color: #c5a059;
+    background: rgba(197, 160, 89, 0.1);
+    color: #c5a059;
+}
+
+/* --- 4. GALLERY & FAQ (FLEXIBLE GRID) --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+    padding: 20px 5%;
+}
+
+.faq-container {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* --- 5. FOOTER & NEWSLETTER FIX --- */
+/* Footer ke baad ka margin khatam karne ke liye */
+footer {
+    margin-top: auto; 
+    padding: 50px 5% 20px;
+    background: #050505;
+    border-top: 1px solid #222;
+    width: 100%;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+}
+
+/* Mobile specific fixes */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 28px !important;
+        line-height: 1.2;
+    }
+    
+    .nav-links {
+        display: none; /* Mobile menu agar alag se banaya hai */
+    }
+
+    .newsletter-input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}/* --- FIXED FOOTER & RESPONSIVE BODY --- */
+/* Ye code body ko flex container banayega taake footer bottom par lock ho jaye */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden; /* Mobile par screen ko hilne se rokne ke liye */
+}
+
+/* Isse content area baki space le lega aur footer ko niche dhakelega */
+main, .content-wrapper, section:not(footer) {
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+    width: 100% !important;
+    margin-top: auto !important; /* Force footer to the bottom */
+}
+
+/* --- SLIDER IMAGE FIX --- */
+/* Slider images ko default mein hide rakhna zaroori hai */
+#slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    height: 500px;
+}
+
+#slider img {
+    display: none; /* JS isse ek ek karke dikhayega */
+    width: 100%;
+    height:800px;
+    object-fit: cover;
+}
+
+/* --- NEWSLETTER MOBILE FIX --- */
+/* Newsletter ko screen se bahar jane se rokne ke liye */
+.newsletter-section {
+    width: 100% !important;
+    max-width: 100vw;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.newsletter-input-group {
+    display: flex;
+    flex-direction: column; /* Mobile par stack karein */
+    gap: 10px;
+}
+
+@media (min-width: 768px) {
+    .newsletter-input-group {
+        flex-direction: row; /* Desktop par line mein */
+    }
+}
+/* Hero Section Video Background */
+#hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: #000; /* Fallback for no video */
+}
+
+#heroVideoBackground {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 0;
+    transform: translateX(-50%) translateY(-50%);
+    background-size: cover;
+    opacity: 0.6; /* Video thodi faint ho taake text nazar aaye */
+}
+
+/* Video ke upar black shade overlay */
+#hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Deep black shade */
+    z-index: 1;
+}
+
+/* Hero Content ko video ke upar lana */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    text-align: center;
+}
+/* Hero Section Container */
+.hero {
+    position: relative; /* Zaroori hai taake video iske andar rahe */
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: #000; /* Video load hone tak black background */
+}
+
+/* Background Video Properties */
+.hero-video-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%; 
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 0; /* Sabse niche */
+    transform: translate(-50%, -50%); /* Center karne ke liye */
+    object-fit: cover; /* Video ko stretch hone se rokta hai */
+    filter: brightness(0.4); /* Video ko dark karega taake gold text chamke */
+}
+
+/* Content ko Video ke upar lane ke liye */
+.hero-text, .hero-img-container {
+    position: relative;
+    z-index: 2; /* Video (z-index: 0) se upar */
+}
+
+/* Optional: Video aur Content ke darmiyan halka sa black shade */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3); /* Halka sa andhera */
+    z-index: 1;
+}
+
+/* --- FULL PAGE VIDEO BACKGROUND --- */
+.video-bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1; /* Isse video sabse piche rahegi */
+    overflow: hidden;
+}
+
+.main-page-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Video stretch nahi hogi */
+    filter: brightness(0.3); /* Isse video dark hogi taake text saaf dikhe */
+}
+
+/* Video ke upar halka sa gradient taake luxury look aaye */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+/* --- IMPORTANT: Transparent Sections --- */
+/* Kyunke humne background mein video lagayi hai, isliye sections ka solid color hatana hoga */
+
+body {
+    background-color: #000; /* Video load hone se pehle black dikhega */
+    color: #fff;
+}
+
+section, 
+.about-section, 
+.services-section, 
+.gx-lp-main-container, 
+.glowx-footer {
+    background-color: transparent !important; /* Inka apna background color khatam kar dein */
+}
+
+/* Sirf cards aur forms ko thoda background dein taake wo alag nazar aayein */
+.gx-review-card, .gx-expert-card, .gx-form-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px); /* Glassmorphism effect */
+    border: 1px solid rgba(197, 160, 89, 0.2);
 }
