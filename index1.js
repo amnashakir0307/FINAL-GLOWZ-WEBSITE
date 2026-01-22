@@ -435,3 +435,27 @@ function showSlides() {
     setTimeout(showSlides, 3000); 
 }
 // hero pageend ......................
+document.querySelectorAll(".gx-accordion-header").forEach(button => {
+            button.addEventListener("click", () => {
+                const currentItem = button.parentElement;
+                const content = currentItem.querySelector(".gx-accordion-content");
+                const isActive = currentItem.classList.contains("is-active");
+
+                // Close all other items
+                document.querySelectorAll(".gx-accordion-item").forEach(item => {
+                    item.classList.remove("is-active");
+                    item.querySelector(".gx-accordion-content").style.maxHeight = null;
+                    item.querySelector(".gx-accordion-icon").textContent = "+";
+                    item.querySelector(".gx-accordion-icon").style.transform = "rotate(0deg)";
+                });
+
+                // Toggle current item
+                if (!isActive) {
+                    currentItem.classList.add("is-active");
+                    // Dynamic height calculation
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    button.querySelector(".gx-accordion-icon").textContent = "+";
+                    button.querySelector(".gx-accordion-icon").style.transform = "rotate(45deg)";
+                }
+            });
+        });

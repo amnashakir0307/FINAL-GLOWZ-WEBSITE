@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Premium Services | GlowX Luxe</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    
+    <link rel="stylesheet" href="style1.css">
     <style>
         /* ===== CORE VARIABLES & SETTINGS ===== */
         :root {
@@ -290,6 +290,12 @@
     </style>
 </head>
 <body>
+    <div class="video-bg-container">
+        <video autoplay muted loop playsinline class="main-page-video">
+            <source src="imgs glowz/1077678419-preview.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
 
     <div id="loader-screen">
         <div class="loader-bar"></div>
@@ -307,7 +313,7 @@
             <a href="index.html">Home</a>
             <a href="Gallery page.html">Gallery</a>
             <a href="#services">Services</a>
-            <a href="Booking-now(services).html" style="color: var(--gx-gold);">Book Now</a>
+            <a href="index.html#booking-now" style="color: var(--gx-gold);">Book Now</a>
         </div>
     </nav>
 
@@ -317,35 +323,25 @@
                 <h4>Beyond Beauty</h4>
                 <h1>Define Your <span>Glow</span> With Style</h1>
                 <p>Pakistan's premier luxury salon. From bridal dreams to daily elegance, we craft looks that turn heads.</p>
-                <a href="Booking-now(services).html" class="gx-btn">Make Appointment</a>
+                <a href="index.html#booking-now" class="gx-btn">Make Appointment</a>
             </div>
 
             <div class="gx-hero-visuals">
                 <div class="gx-float-card card-top-right">
-                    <img src="imgs glowz/eng3.jpg" alt="Style 1">
+                    <img src="imgs glowz/bride.jpg" alt="Style 1">
                 </div>
                 <div class="gx-main-frame">
                     <img src="imgs glowz/barat1.jpg" alt="Main Bridal">
                 </div>
                 <div class="gx-float-card card-bottom-left">
-                    <img src="imgs glowz/walima.jpg" alt="Style 2">
+                    <img src="imgs glowz/myoon2.jpg" alt="Style 2">
                 </div>
             </div>
         </div>
     </section>
 
     <main class="main-wrapper" id="services">
-        <div class="service-card">
-            <div class="img-container" onclick="openLightbox(this)">
-                <img src="imgs glowz/mhn4.jpg" alt="Party">
-            </div>
-            <div class="content-box">
-                <span class="category-label">Makeup Artistry</span>
-                <h2>Red Carpet Party</h2>
-                <p>Bold eyes and sculpted face for high-end events.</p>
-                <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
-            </div>
-        </div>
+       
 
         <div class="service-card">
             <div class="img-container" onclick="openLightbox(this)">
@@ -353,24 +349,23 @@
             </div>
             <div class="content-box">
                 <span class="category-label">Styling</span>
-                <h2>Hair Sculpting</h2>
+                <h2>Engagment makeup</h2>
                 <p>Architectural updos and Hollywood waves crafted by experts.</p>
                 <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
             </div>
         </div>
-
-        <div class="service-card">
+ <div class="service-card">
             <div class="img-container" onclick="openLightbox(this)">
-                <img src="imgs glowz/barat2.jpg" alt="Royal Bridal">
+                <img src="imgs glowz/barat3.jpg" alt="Royal Bridal">
             </div>
             <div class="content-box">
                 <span class="category-label">Makeup Artistry</span>
-                <h2>Royal Bridal</h2>
+                <h2>Barat makeup</h2>
                 <p>Exclusive 24K gold finish makeup for the most special day.</p>
                 <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
             </div>
         </div>
-
+    
         <div class="service-card">
             <div class="img-container" onclick="openLightbox(this)">
                 <img src="imgs glowz/prty4.jpg" alt="Walima Glow">
@@ -382,14 +377,24 @@
                 <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
             </div>
         </div>
-
-        <div class="service-card">
+ <div class="service-card">
             <div class="img-container" onclick="openLightbox(this)">
-                <img src="imgs glowz/engment.jpg" alt="Engagement">
+                <img src="imgs glowz/mhn4.jpg" alt="Party">
             </div>
             <div class="content-box">
                 <span class="category-label">Makeup Artistry</span>
-                <h2>Signature Engagement</h2>
+                <h2>Mehndi</h2>
+                <p>Bold eyes and sculpted face for high-end events.</p>
+                <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
+            </div>
+        </div>
+        <div class="service-card">
+            <div class="img-container" onclick="openLightbox(this)">
+                <img src="imgs glowz/arts3.jfif" alt="Engagement">
+            </div>
+            <div class="content-box">
+                <span class="category-label">Makeup Artistry</span>
+                <h2>face treatments</h2>
                 <p>Radiant and fresh makeup to celebrate your first step.</p>
                 <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
             </div>
@@ -401,7 +406,7 @@
             </div>
             <div class="content-box">
                 <span class="category-label">Radiance</span>
-                <h2>Skin Rituals</h2>
+                <h2>Hair Rituals</h2>
                 <p>Bespoke facial treatments for that natural salon glow.</p>
                 <a href="Gallery page.html" class="gallery-btn">View Gallery</a>
             </div>
@@ -419,7 +424,7 @@
         window.addEventListener('load', () => {
             setTimeout(() => {
                 document.body.classList.add('loaded');
-            }, 3000);
+            }, 1000);
         });
 
         // LIGHTBOX LOGIC

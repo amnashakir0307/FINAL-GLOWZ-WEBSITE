@@ -1035,7 +1035,7 @@ select:focus{
     /* Expert Card Design */
     .gx-expert-card {
         position: relative;
-        height: 450px;
+        height: 550px;
         border-radius: 25px;
         overflow: hidden;
         /* background: var(--gx-card-bg); */
@@ -1646,7 +1646,7 @@ select:focus{
         /* Curved Arch Image Shape */
         .main-img {
             width: 420px;
-            height: 580px;
+            height: 980px;
             object-fit: cover;
             border-radius: 210px 210px 0 0; /* Arch Shape */
             border: 1px solid var(--border-color);
@@ -1668,7 +1668,7 @@ select:focus{
         }
 
         .slider-wrapper {
-            width: 400px; height: 550px;
+            width: 400px; height:100%;
             overflow: hidden;
             border-radius: 210px 210px 0 0;
             border: 5px solid var(--bg-dark); /* Gap between borders */
@@ -1690,6 +1690,32 @@ select:focus{
             .hero-btns { justify-content: center; }
             .main-img { width: 320px; height: 450px; border-radius: 160px 160px 0 0; }
         }
+        /* Slider ka main container */
+.hero-img-container {
+    width: 450px; /* Width aap apni marzi se set kar sakte hain */
+    height: auto; /* Is height ko barha dein (pehle shayad kam thi) */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left:10px;
+}
+
+/* Border aur wrapper ki height 100% rakhein */
+.outer-border, .slider-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 250px 250px 0 0; /* Agar aapko curved look chahiye */
+}
+
+/* Images ko poora fill karne ke liye */
+.slider-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Isse image stretch nahi hogi balkay fit ho jayegi */
+    display: none;
+}
         /* heropage end.................... */
         /* --- RESPONSIVE MEDIA QUERIES --- */
 

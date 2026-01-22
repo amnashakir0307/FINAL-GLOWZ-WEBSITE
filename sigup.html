@@ -174,6 +174,43 @@
         // Note: After successful signup, redirect logic:
         // window.location.href="index1.html"
     });
+    // Is hisse ko check karein:
+const { data, error } = await _supabase
+    .from("user_details") // Table name check karein
+    .insert([
+        { 
+            full_name: name, 
+            email: email, 
+            password: password // Yaad rakhein: Real apps mein password encrypt karna chahiye
+        }
+    ]);
+    signupForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    // Supabase Insert logic
+    const { data, error } = await _supabase
+        .from("user_details")
+        .insert([
+            { 
+                full_name: name,  // Table column name 'full_name' hona chahiye
+                email: email, 
+                password: password 
+            }
+        ]);
+
+    if (error) {
+        console.error("Signup Error:", error.message);
+        Swal.fire('Error', error.message, 'error');
+    } else {
+        Swal.fire('Success', 'Account created!', 'success').then(() => {
+            window.location.href = "login.html";
+        });
+    }
+});
 </script>
 </body>
 </html>
