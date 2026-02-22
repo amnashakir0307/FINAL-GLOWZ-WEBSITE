@@ -2246,4 +2246,59 @@ section,
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(10px); /* Glassmorphism effect */
     border: 1px solid rgba(197, 160, 89, 0.2);
+}/* --- LUXURY LOGO CSS --- */
+.luxury-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; /* Header ke liye size */
+    font-weight: 700;
+    color: #c5a059;
+    position: relative;
+    letter-spacing: 2px;
+    animation: floatLogo 3s ease-in-out infinite;
+    cursor: pointer;
+    text-decoration: none !important;
+}
+.logo-g { font-size: 40px; color: #fff; }
+.logo-x { color: #c5a059; font-style: italic; margin-left: -2px; }
+
+@keyframes floatLogo {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+/* --- SLIDER FIX CSS --- */
+.slider-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.slider-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+.slider-wrapper img.active {
+    opacity: 1;
+}
+#slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#slider img {
+    position: absolute; /* Images ek dusre ke upar rahengi */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none; /* JS isay block karega */
+    transition: opacity 1s ease-in-out; /* Smooth fade effect */
 }

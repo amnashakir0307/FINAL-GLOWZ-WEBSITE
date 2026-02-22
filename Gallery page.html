@@ -273,6 +273,14 @@
             .gx-card { height: 500px; }
             .gx-nav-container { gap: 8px; }
         }
+        html {
+    scroll-behavior: smooth;
+}
+
+/* Ensure section exists properly */
+#mehndi {
+    scroll-margin-top: 100px; /* Ye navbar ke liye space chorr dega */
+}
     </style>
 </head>
 
@@ -294,8 +302,8 @@
             <div class="gx-nav-btn" onclick="scrollToSection('barat')">Barat</div>
             <div class="gx-nav-btn" onclick="scrollToSection('party')">Party Makeup</div>
             <div class="gx-nav-btn" onclick="scrollToSection('party')">soft makeup</div>
-            <div class="gx-nav-btn" onclick="scrollToSection('mehndi')">Mehndi</div>
-            <div class="gx-nav-btn" onclick="scrollToSection('hair')">Hairstyles</div>
+<div class="gx-nav-btn" onclick="scrollToSection('mehndi')">Mehndi</div>           
+ <div class="gx-nav-btn" onclick="scrollToSection('hair')">Hairstyles</div>
         </div>
     </nav>
 
@@ -307,7 +315,7 @@
         <div class="gx-grid">
             <div class="gx-card"><img src="imgs glowz/engm3.jpg" alt="Engagement"><div class="gx-overlay"><p>Soft Glam Look</p></div></div>
             <div class="gx-card"><img src="imgs glowz/prty4.jpg" alt="Engagement"><div class="gx-overlay"><p>Royal Glow</p></div></div>
-            <div class="gx-card"><img src="imgs glowz/ne4.jfif" alt="Engagement"><div class="gx-overlay"><p>Radiant Elegance</p></div></div>
+            <div class="gx-card"><img src="imgs glowz\eng1.jpg" alt="Engagement"><div class="gx-overlay"><p>Radiant Elegance</p></div></div>
             <div class="gx-card"><img src="imgs glowz/engmnet2.jpg" alt="Engagement"><div class="gx-overlay"><p>Golden Palette</p></div></div>
         </div>
     </section>
@@ -370,7 +378,7 @@
                 
                 <div class="footer-col brand-section">
                     <div class="footer-logo">
-                        <img src="1000052690.png" alt="GlowX Salon">
+                          <div class="logo" style="margin-butom:10%;">GlowZ</div>
                     </div>
                     <p class="brand-desc">
                         Professional beauty studio dedicated to luxury care. Transform your look with our expert stylists and modern AI solutions.
@@ -433,14 +441,22 @@
             document.body.classList.add('loaded');
         },500); // 4 Seconds Loading Time
     });
+        
         function scrollToSection(sectionId) {
-            const section = document.getElementById(sectionId);
-            if (section) {
-                const yOffset = -90; 
-                const y = section.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                window.scrollTo({top: y, behavior: 'smooth'});
-            }
+        const section = document.getElementById(sectionId);
+        if (section) {
+            // Navbar ki height ko adjust karne ke liye offset
+            const navHeight = document.querySelector('.gx-nav-wrapper').offsetHeight;
+            const sectionTop = section.offsetTop - navHeight - 20; // 20px extra space
+
+            window.scrollTo({
+                top: sectionTop,
+                behavior: 'smooth'
+            });
+        } else {
+            console.error("Section not found: " + sectionId);
         }
+    }
     </script>
 
 </body>

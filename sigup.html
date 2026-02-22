@@ -10,7 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
-        /* --- LOADER CSS START --- */
+        /* --- LOADER CSS --- */
         #loader-screen {
             position: fixed;
             top: 0; left: 0;
@@ -22,13 +22,6 @@
             align-items: center;
             z-index: 10000;
             transition: transform 1s cubic-bezier(1, 0, 0, 1);
-        }
-
-        .salon-logo-loader {
-            width: 120px;
-            filter: brightness(0) invert(1);
-            animation: fadeInOut 2s infinite ease-in-out;
-            margin-bottom: 30px;
         }
 
         .loader-bar {
@@ -60,18 +53,9 @@
             100% { left: 100%; }
         }
 
-        @keyframes fadeInOut {
-            0%, 100% { opacity: 0.5; transform: scale(0.98); }
-            50% { opacity: 1; transform: scale(1); }
-        }
+        body.loaded #loader-screen { transform: translateY(-100%); }
 
-        /* Jab 'loaded' class add hogi toh loader upar chala jayega */
-        body.loaded #loader-screen {
-            transform: translateY(-100%);
-        }
-        /* --- LOADER CSS END --- */
-
-        /* EXISTING SIGNUP STYLES */
+        /* --- SIGNUP STYLES --- */
         * { margin:0; padding:0; box-sizing:border-box; }
         body {
             width:100%; min-height:100vh;
@@ -79,7 +63,7 @@
             font-family:"Poppins", sans-serif;
             display:flex; justify-content:center; align-items:center;
             padding: 20px;
-            overflow-x: hidden; /* Prevent scroll during loading */
+            overflow-x: hidden;
         }
         .container {
             display:flex; width:100%; max-width:1000px; min-height:600px;
@@ -99,30 +83,96 @@
         button { width:100%; padding:14px; border:none; background: linear-gradient(135deg, #c5a059, #8a6d3b); color:white; font-size:16px; font-weight: 600; border-radius:8px; cursor:pointer; transition:0.3s ease; text-transform: uppercase; }
         .switch { text-align: center; margin-top: 15px; color: #a8a8a8; font-size: 14px; }
         .switch a { color: #c5a059; text-decoration: none; font-weight: bold; }
-        .right { flex:1 1 400px; background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url("imgs glowz/beauty-salon-with-cosmetology-equipment-anime-style.jpg") center/cover no-repeat; min-height:350px; }
+        .right { flex:1 1 400px; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("imgs glowz/beauty-salon-with-cosmetology-equipment-anime-style.jpg") center/cover no-repeat; min-height:350px; }
         
         @media(max-width: 900px) {
             .container { flex-direction: column-reverse; }
             .left, .right { width: 100%; padding: 30px 20px; }
             .right { min-height: 250px; }
         }
+        /* --- NEW CREATIVE LOGO CSS --- */
+    .luxury-logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 50px;
+        font-weight: 700;
+        color: #c5a059;
+        text-align: center;
+        margin-bottom: 10px;
+        position: relative;
+        letter-spacing: 2px;
+        display: inline-block;
+        align-self: center;
+        /* Floating Animation */
+        animation: floatLogo 3s ease-in-out infinite;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .logo-g {
+        font-size: 65px;
+        background: linear-gradient(135deg, #fff, #c5a059);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .logo-x {
+        color: #fff;
+        font-style: italic;
+        margin-left: -5px;
+    }
+
+    .logo-underline {
+        width: 50px;
+        height: 2px;
+        background: #c5a059;
+        margin: -5px auto 0;
+        position: relative;
+        /* Underline expanding animation */
+        animation: expandLine 3s infinite ease-in-out;
+    }
+
+    @keyframes floatLogo {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    @keyframes expandLine {
+        0%, 100% { width: 30px; opacity: 0.5; }
+        50% { width: 80px; opacity: 1; }
+    }
+
+    /* Loader mein bhi image ki jagah text logo dalne ke liye */
+    .salon-logo-loader-text {
+        font-family: 'Playfair Display', serif;
+        font-size: 40px;
+        color: #c5a059;
+        letter-spacing: 8px;
+        animation: pulseText 2s infinite;
+        margin-bottom: 20px;
+    }
+
+    @keyframes pulseText {
+        0% { opacity: 0.3; transform: scale(0.95); }
+        50% { opacity: 1; transform: scale(1); }
+        100% { opacity: 0.3; transform: scale(0.95); }
+    }
     </style>
 </head>
 
 <body>
 
 <div id="loader-screen">
-    <!-- <div class="logo-container">
-        <img src="imgs glowz/LuZkud.jpg" alt="GLOWX" class="salon-logo-loader">
-    </div> -->
     <div class="loader-bar"></div>
     <div class="welcome-text">Glowx Salon</div>
 </div>
+
 <div class="container">
     <div class="left">
-        <img src="imgs glowz/LuZkud.jpg" class="logo" alt="GlowX Logo">
-        <h2>Create Your Account</h2>
-        <p>Join GlowX and enter the world of premium beauty.</p>
+    
+    
+    <h2>Create Your Account</h2>
+    <p>Join GlowX and enter the world of premium beauty.</p>
+    
+    
 
         <form id="signupForm">
             <div class="inputGroup">
@@ -130,15 +180,15 @@
                 <label>Email Address</label>
             </div>
             <div class="inputGroup">
-                <input type="text" id="username" required placeholder=" ">
-                <label>Username</label>
+                <input type="text" id="name" required placeholder="">
+                <label>Full Name</label>
             </div>
             <div class="inputGroup">
                 <input type="password" id="password" required placeholder=" ">
                 <label>Password</label>
                 <span class="eye" id="togglePassword">👁</span>
             </div>
-            <button type="submit">Create Account</button>
+            <button type="submit" id="submitBtn">Create Account</button>
             <div class="switch">Already have an account? <a href="login.html">Login</a></div>
         </form>
     </div>
@@ -146,69 +196,78 @@
 </div>
 
 <script>
-    // --- LOADER JAVASCRIPT ---
+    // --- LOADER ---
     window.addEventListener('load', () => {
         setTimeout(() => {
             document.body.classList.add('loaded');
-        },3000); // 4 Seconds Loading Time
+        }, 2000); // 2 seconds loader
     });
 
-    // Supabase & Form Logic (Same as your original)
+    // --- SUPABASE CONFIG ---
     const { createClient } = supabase;
     const supabaseUrl = 'https://gshfphlirunwzghugpyh.supabase.co';
-    const supabaseKey = 'sb_publishable_JJUoQ771Sy0KJgdUOnFD_g_VIkpeB5X';
+    const supabaseKey = 'sb_publishable_JJUoQ771Sy0KJgdUOnFD_g_VIkpeB5X'; // Is key ko zarur re-check karein
     const _supabase = createClient(supabaseUrl, supabaseKey);
 
     const signupForm = document.getElementById("signupForm");
     const passwordInput = document.getElementById("password");
     const togglePassword = document.getElementById("togglePassword");
 
+    // Toggle Password Visibility
     togglePassword.addEventListener("click", () => {
         const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
         passwordInput.setAttribute("type", type);
+        togglePassword.textContent = type === "password" ? "👁" : "🔒";
     });
 
-    signupForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        // ... (Your existing Supabase signup logic here)
-        // Note: After successful signup, redirect logic:
-        // window.location.href="index1.html"
-    });
-    // Is hisse ko check karein:
-const { data, error } = await _supabase
-    .from("user_details") // Table name check karein
-    .insert([
-        { 
-            full_name: name, 
-            email: email, 
-            password: password // Yaad rakhein: Real apps mein password encrypt karna chahiye
-        }
-    ]);
-    signupForm.addEventListener("submit", async (e) => {
+   signupForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     
     const name = document.getElementById("name").value.trim();
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value.trim();
+    const btn = document.getElementById("submitBtn");
 
-    // Supabase Insert logic
-    const { data, error } = await _supabase
-        .from("user_details")
-        .insert([
-            { 
-                full_name: name,  // Table column name 'full_name' hona chahiye
-                email: email, 
-                password: password 
+    btn.innerText = "Processing...";
+    btn.disabled = true;
+
+    try {
+        // 1. User Signup (Email confirmation OFF hone par ye direct user create kar dega)
+        const { data, error } = await _supabase.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: { full_name: name }
             }
-        ]);
-
-    if (error) {
-        console.error("Signup Error:", error.message);
-        Swal.fire('Error', error.message, 'error');
-    } else {
-        Swal.fire('Success', 'Account created!', 'success').then(() => {
-            window.location.href = "login.html";
         });
+
+        if (error) throw error;
+
+        // 2. Success Alert
+        Swal.fire({
+            title: 'Welcome to GlowX!',
+            text: 'Account created successfully!',
+            icon: 'success',
+            background: '#1a1a1a',
+            color: '#fff',
+            confirmButtonColor: '#c5a059'
+        }).then(() => {
+            window.location.href = "login.html"; // Direct login page par bhejein
+        });
+
+    } catch (error) {
+        Swal.fire({
+            title: 'Signup Failed',
+            text: error.message,
+            icon: 'error',
+            background: '#1a1a1a',
+            color: '#fff',
+            confirmButtonColor: '#c5a059'
+        });
+    } finally {
+        btn.innerText = "Create Account";
+        btn.disabled = false;
+    
     }
 });
 </script>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GlowX – Login</title> 
+    <title>GlowX – Luxury Login</title> 
     
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     
@@ -11,7 +11,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
-         /* --- LOADER CSS START --- */
+        /* --- LOADER CSS --- */
         #loader-screen {
             position: fixed;
             top: 0; left: 0;
@@ -23,13 +23,6 @@
             align-items: center;
             z-index: 10000;
             transition: transform 1s cubic-bezier(1, 0, 0, 1);
-        }
-
-        .salon-logo-loader {
-            width: 120px;
-            filter: brightness(0) invert(1);
-            animation: fadeInOut 2s infinite ease-in-out;
-            margin-bottom: 30px;
         }
 
         .loader-bar {
@@ -46,31 +39,15 @@
             animation: loading 2s infinite;
         }
 
-        .welcome-text {
-            margin-top: 20px;
-            color: #c5a059;
-            font-family: 'Playfair Display', serif;
-            font-size: 14px;
-            letter-spacing: 6px;
-            text-transform: uppercase;
-        }
-
         @keyframes loading {
             0% { left: -100%; }
             50% { left: 0; }
             100% { left: 100%; }
         }
 
-        @keyframes fadeInOut {
-            0%, 100% { opacity: 0.5; transform: scale(0.98); }
-            50% { opacity: 1; transform: scale(1); }
-        }
-
-        /* Jab 'loaded' class add hogi toh loader upar chala jayega */
         body.loaded #loader-screen {
             transform: translateY(-100%);
         }
-        /* --- LOADER CSS END --- */
 
         /* RESET & BASE */
         * { margin:0; padding:0; box-sizing:border-box; }
@@ -87,36 +64,75 @@
             background:#1a1a1a; border-radius:12px; overflow:hidden;
             box-shadow:0 15px 35px rgba(0,0,0,0.5); 
             border: 2px solid #c5a059;
-            flex-direction: row-reverse; /* Laptop: Image Right, Form Left */
+            flex-direction: row-reverse;
         }
 
-        /* LEFT SIDE (Now Image) */
+        /* LEFT SIDE IMAGE */
         .left-img {
             flex:1;
             background: url("imgs glowz/beauty-salon-with-cosmetology-equipment-anime-style.jpg") center/cover no-repeat;
             min-height:350px;
         }
 
-        /* RIGHT SIDE (Now Form) */
+        /* RIGHT SIDE FORM */
         .right-form {
             flex:1; padding:50px 40px;
             display:flex; flex-direction:column; justify-content:center;
             background-color: #1a1a1a;
         }
 
-        /* LOGO FIX */
-        .logo {
-            display: block; margin: 0 auto 20px auto;
-            width: 100px; height: 100px; border-radius: 50%;
-            object-fit: cover; border: 2px solid #c5a059;
-            background: white;
-            box-shadow: 0 0 15px rgba(197, 160, 89, 0.4);
+        /* --- LOGO UPDATED SIZE & DESIGN --- */
+        .luxury-logo-container {
+            text-align: center;
+            margin-bottom: 25px;
         }
 
-        .right-form h2 { font-size:32px; color: #c5a059; margin-bottom:10px; font-family:"Playfair Display", serif; text-align: center; }
-        .right-form p { color: #a8a8a8; margin-bottom:25px; font-size:15px; text-align: center; }
+        .luxury-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px; /* Fixed font size */
+            font-weight: 700;
+            color: #c5a059;
+            display: inline-block;
+            position: relative;
+            letter-spacing: 1px;
+            animation: floatLogo 3s ease-in-out infinite;
+        }
 
-        /* INPUT BOX FIX (Hamesha Dark) */
+        .logo-g {
+            font-size: 48px; /* Slightly larger G */
+            background: linear-gradient(135deg, #fff, #c5a059);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-x {
+            color: #fff;
+            font-style: italic;
+            margin-left: -2px;
+        }
+
+        .logo-underline {
+            width: 40px;
+            height: 2px;
+            background: #c5a059;
+            margin: -2px auto 0;
+            animation: expandLine 3s infinite ease-in-out;
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes expandLine {
+            0%, 100% { width: 30px; opacity: 0.5; }
+            50% { width: 60px; opacity: 1; }
+        }
+
+        .right-form h2 { font-size:28px; color: #fff; margin-bottom:10px; font-family:"Playfair Display", serif; text-align: center; }
+        .right-form p { color: #a8a8a8; margin-bottom:25px; font-size:14px; text-align: center; }
+
+        /* INPUT BOXES */
         .inputGroup { position:relative; margin-bottom:20px; }
         .inputGroup input {
             width:100%; padding:14px 16px; border:1px solid #444;
@@ -125,13 +141,9 @@
             color: #ffffff !important; transition:0.3s ease;
         }
 
-        /* AUTOFILL WHITE COLOR REMOVAL */
-        input:-webkit-autofill,
-        input:-webkit-autofill:hover, 
-        input:-webkit-autofill:focus {
+        input:-webkit-autofill {
             -webkit-text-fill-color: #ffffff !important;
             -webkit-box-shadow: 0 0 0px 1000px #252525 inset !important;
-            transition: background-color 5000s ease-in-out 0s;
         }
 
         .inputGroup label {
@@ -144,7 +156,6 @@
             top:-10px; left: 12px; font-size:12px; color:#c5a059; background: #1a1a1a; padding: 0 5px;
         }
 
-        /* BUTTON */
         button {
             width:100%; padding:14px; border:none;
             background: linear-gradient(135deg, #c5a059, #8a6d3b);
@@ -156,45 +167,30 @@
         .switch { text-align: center; margin-top: 20px; color: #a8a8a8; font-size: 14px; }
         .switch a { color: #c5a059; text-decoration: none; font-weight: bold; }
 
-        /* SWEETALERT BORDER FIX */
-        .swal2-popup { border: 1px solid #c5a059 !important; border-radius: 15px !important; }
-
-        /* --- RESPONSIVE LOGIC --- */
+        /* RESPONSIVE */
         @media(max-width: 900px) {
-            body { padding: 10px; }
-            .container {
-                flex-direction: column; /* Mobile: Image Top, Form Bottom */
-                max-width: 100%;
-                min-height: auto;
-            }
-            .left-img, .right-form {
-                flex: none;
-                width: 100%;
-                padding: 30px 20px;
-            }
-            .left-img {
-                min-height: 250px;
-                order: 1; /* Image pehle dikhegi */
-            }
-            .right-form {
-                order: 2; /* Form neeche dikhega */
-            }
-            .right-form h2 { font-size: 26px; }
+            .container { flex-direction: column; }
+            .left-img { min-height: 200px; order: 1; }
+            .right-form { order: 2; padding: 30px; }
+            .luxury-logo { font-size: 28px; }
+            .logo-g { font-size: 40px; }
         }
     </style>
 </head>
 <body>
+
 <div id="loader-screen">
-    <!-- <div class="logo-container">
-        <img src="imgs glowz/LuZkud.jpg" alt="GLOWX" class="salon-logo-loader">
-    </div> -->
+  
     <div class="loader-bar"></div>
-    <div class="welcome-text">Glowx Salon</div>
+    <div class="welcome-text" style="color:#c5a059; margin-top:15px; letter-spacing:4px; font-size:12px;">LOADING GLOWX....</div>
 </div>
+
 <div class="container">
     <div class="left-img"></div>
     <div class="right-form">
-        <img src="imgs glowz/LuZkud.jpg" class="logo" alt="GlowX Logo">
+        <div class="luxury-logo-container">
+           
+        </div>
         <h2>Welcome Back</h2>
         <p>Login to your premium beauty account.</p>
 
@@ -207,7 +203,7 @@
                 <input type="password" id="password" required placeholder=" ">
                 <label>Password</label>
             </div>
-            <button type="submit">Login</button>
+            <button type="submit" id="loginBtn">Login</button>
         </form>
         
         <div class="switch">
@@ -215,79 +211,92 @@
         </div>
     </div>
 </div>
-
-<script>
-        // --- LOADER JAVASCRIPT ---
-    window.addEventListener('load', () => {
+<script>// --- SUPABASE CONFIG ---
+window.addEventListener('load', () => {
+        // Chahay error aaye ya na aaye, 2 second baad screen hat jaye
         setTimeout(() => {
             document.body.classList.add('loaded');
-        },3000); // 4 Seconds Loading Time
+            console.log("Loader removed");
+        }, 2000); 
     });
-    const { createClient } = supabase;
-    const supabaseUrl = 'https://gshfphlirunwzghugpyh.supabase.co';
-    const supabaseKey = 'sb_publishable_JJUoQ771Sy0KJgdUOnFD_g_VIkpeB5X';
-    const _supabase = createClient(supabaseUrl, supabaseKey);
 
-    const loginForm = document.getElementById("loginForm");
+const { createClient } = supabase;
+const supabaseUrl = 'https://gshfphlirunwzghugpyh.supabase.co';
+const supabaseKey = 'sb_publishable_JJUoQ771Sy0KJgdUOnFD_g_VIkpeB5X';
 
-    // Reusable Alert Functions
-    const showSuccess = (msg) => {
-        Swal.fire({
-            title: 'GlowX Welcome!',
-            text: msg,
-            icon: 'success',
-            iconColor: '#c5a059',
-            background: '#1a1a1a',
-            color: '#fff',
-            confirmButtonColor: '#c5a059'
-        }).then(() => {
-            window.location.href = "index1.html"; 
+// Initialize correctly
+const _supabase = createClient(supabaseUrl, supabaseKey);
+
+const loginForm = document.getElementById("loginForm");
+
+// --- ALERT HELPERS ---
+const showMsg = (title, text, icon, color) => {
+    return Swal.fire({
+        title: title,
+        text: text,
+        icon: icon,
+        iconColor: color,
+        background: '#1a1a1a',
+        color: '#fff',
+        confirmButtonColor: '#c5a059'
+    });
+};
+
+// --- LOGIN LOGIC ---
+loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const btn = document.getElementById("loginBtn");
+
+    if(!email || !password) {
+        showMsg("Wait!", "Please fill in all fields.", "error", "#e74c3c");
+        return;
+    }
+
+    // Button loading state
+    btn.innerText = "Verifying...";
+    btn.disabled = true; // Prevents multiple clicks
+    btn.style.opacity = "0.7";
+
+    try {
+        // Supabase Auth Attempt
+        const { data, error } = await _supabase.auth.signInWithPassword({
+            email: email,
+            password: password,
         });
-    };
 
-    const showError = (msg) => {
-        Swal.fire({
-            title: 'Wait!',
-            text: msg,
-            icon: 'error',
-            iconColor: '#e74c3c',
-            background: '#1a1a1a',
-            color: '#fff',
-            confirmButtonColor: '#c5a059'
-        });
-    };
-// Example code for your Login Page
-
-    loginForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = document.getElementById("email").value.trim();
-        const password = document.getElementById("password").value.trim();
-
-        // Check if empty
-        if(!email || !password) {
-            showError("Please fill in all fields.");
+        if (error) {
+            // Error handling
+            showMsg("Login Failed", error.message, "error", "#e74c3c");
+            btn.innerText = "Login";
+            btn.disabled = false;
+            btn.style.opacity = "1";
             return;
         }
 
-        try {
-            const { data, error } = await _supabase.auth.signInWithPassword({
-                email: email,
-                password: password,
-            });
-
-            if (error) {
-                throw new Error("Invalid email or password. Please try again.");
-            }
-
-            showSuccess("Logged in successfully!");
-
-        } catch (err) {
-            showError(err.message);
+        // Success Logic
+        if (data.user) {
+            const userDetails = { 
+                name: data.user.email.split('@')[0].toUpperCase(), 
+                isLoggedIn: true,
+                email: data.user.email
+            };
+            
+            localStorage.setItem('userAccount', JSON.stringify(userDetails));
+            
+            await showMsg("GlowX Welcome!", "Logged in successfully!", "success", "#c5a059");
+            window.location.href = "index.html"; 
         }
-        let userDetails = { name: "Ahmed", isLoggedIn: true };
-localStorage.setItem('userAccount', JSON.stringify(userDetails));
-        window.location.href="index1.html";
-    });
-</script>
+
+    } catch (err) {
+        console.error(err); // Console mein error check karne ke liye
+        showMsg("Error", "Something went wrong. Check your connection.", "error", "#e74c3c");
+        btn.innerText = "Login";
+        btn.disabled = false;
+        btn.style.opacity = "1";
+    }
+});</script>
 </body>
 </html>

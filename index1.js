@@ -1,4 +1,28 @@
- 
+ // --- HERO SLIDER LOGIC ---
+let slideIndex = 0;
+function showSlides() {
+    let i;
+    let slider = document.getElementById("slider");
+    if (!slider) return; // Agar slider element na mile to error na aaye
+
+    let slides = slider.getElementsByTagName("img");
+    
+    // Sab images ko hide karein
+    for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+    }
+    
+    slideIndex++;
+    if (slideIndex > slides.length) {slideIndex = 1}    
+    
+    // Sirf current image ko dikhayein
+    slides[slideIndex-1].style.display = "block";  
+    
+    setTimeout(showSlides, 3000); // Har 3 seconds baad image change hogi
+}
+
+// Slider ko start karein
+showSlides();
 //  loading..............................
     // --- LOADER JAVASCRIPT ---
     window.addEventListener('load', () => {
@@ -459,3 +483,4 @@ document.querySelectorAll(".gx-accordion-header").forEach(button => {
                 }
             });
         });
+        
